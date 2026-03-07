@@ -45,16 +45,16 @@ export default function HomeScreen() {
             Brain×Life LAB
           </Text>
           {/* タイトル */}
-          <Text className="text-4xl font-bold text-primary text-center leading-tight mb-2">
+          <Text className="text-2xl font-bold text-primary text-center leading-tight mb-2">
             脳と人生の研究所
           </Text>
           {/* サブタイトル */}
-          <Text className="text-2xl font-semibold text-primary text-center mb-6">
+          <Text className="text-4xl font-semibold text-primary text-center mb-6">
             ADHD脳タイプ12診断
           </Text>
 
           {/* サブコピー */}
-          <Text className="text-lg text-foreground text-center leading-relaxed mb-8">
+          <Text className="text-sm text-muted text-center leading-relaxed mb-8">
             あなたのADHD脳は弱みじゃない。{"\n"}強みに変える思考タイプが3分でわかる
           </Text>
 

@@ -36,9 +36,38 @@ export default function ResultScreen() {
     Linking.openURL(REDIRECT_URL);
   };
 
+  const shareText = `私は「${adhdType.name}」でした!\n\nあなたのADHD脳タイプも診断してみて👇\n\nhttps://brain-life-lab.com\n\n#ADHD脳タイプ #脳と人生の研究所 #ADHD診断`;
+
+  const handleShareX = async () => {
+    try {
+      const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+      await Linking.openURL(xUrl);
+    } catch (error) {
+      console.error("X share error:", error);
+    }
+  };
+
+  const handleShareLine = async () => {
+    try {
+      const lineUrl = `line://msg/text/${encodeURIComponent(shareText)}`;
+      await Linking.openURL(lineUrl);
+    } catch (error) {
+      console.error("LINE share error:", error);
+    }
+  };
+
+  const handleShareInstagram = async () => {
+    try {
+      const igUrl = `instagram://story-camera`;
+      await Linking.openURL(igUrl);
+    } catch (error) {
+      console.error("Instagram share error:", error);
+    }
+  };
+
   const handleShare = async () => {
     try {
-      const message = `【脳と人生の研究所】診断結果：${adhdType.name}\n${adhdType.type}\n\n自分の脳の攻略法を知る。 #脳と人生の研究所 #ADHD脳タイプ12`;
+      const message = `私は「${adhdType.name}」でした!\n\nあなたのADHD脳タイプを診断してみて👇`;
 
       await Share.share({
         message,
@@ -183,19 +212,41 @@ export default function ResultScreen() {
             </View>
           </View>
 
+          {/* ===== SHARE SECTION ===== */}
+          <View className="border-t border-gray-200 pt-6 mb-6">
+            <Text className="text-lg font-bold text-foreground text-center mb-4">
+              結果をシェアする
+            </Text>
+            <View className="flex-row gap-3 mb-6">
+              <TouchableOpacity
+                onPress={handleShareX}
+                className="flex-1 bg-black rounded-full py-3 px-4"
+              >
+                <Text className="text-white text-center font-bold text-sm">
+                  X
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleShareLine}
+                className="flex-1 bg-green-500 rounded-full py-3 px-4"
+              >
+                <Text className="text-white text-center font-bold text-sm">
+                  LINE
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleShareInstagram}
+                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full py-3 px-4"
+              >
+                <Text className="text-white text-center font-bold text-sm">
+                  Instagram
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
           {/* ===== 10. Next Navigation Button ===== */}
           <View className="border-t border-gray-200 pt-6">
-            <Text className="text-xs text-muted text-center mb-3">
-              結果をシェアして自己理解を深める
-            </Text>
-            <TouchableOpacity
-              onPress={handleShare}
-              className="bg-blue-400 rounded-full py-3 px-6 mb-4"
-            >
-              <Text className="text-white text-center font-bold text-sm">
-                Xでシェア
-              </Text>
-            </TouchableOpacity>
             <TouchableOpacity
               onPress={handleReset}
               className="bg-gray-200 rounded-full py-3 px-6"
