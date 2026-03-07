@@ -75,7 +75,7 @@ export default function ResultScreen() {
           {/* Character Image */}
           <View className="self-center mb-6">
             <Image
-              source={{ uri: adhdType.imageUrl }}
+              source={adhdType.imageUrl}
               style={{
                 width: 180,
                 height: 180,

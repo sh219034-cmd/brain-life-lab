@@ -155,7 +155,7 @@ export default function HomeScreen() {
                 style={{ backgroundColor: adhdType.color }}
               >
                 <Image
-                  source={{ uri: adhdType.imageUrl }}
+                  source={adhdType.imageUrl}
                   style={{
                     width: 80,
                     height: 80,
