@@ -193,23 +193,21 @@ export default function ResultScreen() {
           </View>
 
           {/* Blur Box with CTA */}
-          <View className="relative rounded-2xl overflow-hidden mb-6 bg-gray-100 p-6 items-center justify-center min-h-56">
-            <View className="absolute inset-0 items-center justify-center bg-white bg-opacity-50 py-8">
-              <Text className="font-bold text-sm mb-2 text-center">
-                ＼ 特典配布中 ／
+          <View className="rounded-2xl mb-6 bg-white bg-opacity-50 p-8 items-center justify-center">
+            <Text className="font-bold text-sm mb-3 text-center">
+              ＼ 特典配布中 ／
+            </Text>
+            <Text className="text-xs text-foreground text-center mb-6 px-4">
+              あなたのタイプに合わせた{"\n"}"人生攻略マニュアル"の続きを公開
+            </Text>
+            <TouchableOpacity
+              onPress={handleGetGuide}
+              className="w-4/5 bg-gradient-to-r from-accent to-purple-400 rounded-full py-3 px-6"
+            >
+              <Text className="text-white text-center font-bold text-sm">
+                タイプ別攻略ガイドを受け取る
               </Text>
-              <Text className="text-xs text-foreground text-center mb-4 px-4">
-                あなたのタイプに合わせた{"\n"}「人生攻略マニュアル」の続きを公開
-              </Text>
-              <TouchableOpacity
-                onPress={handleGetGuide}
-                className="w-4/5 bg-gradient-to-r from-accent to-purple-400 rounded-full py-3 px-6"
-              >
-                <Text className="text-white text-center font-bold text-sm">
-                  タイプ別攻略ガイドを受け取る
-                </Text>
-              </TouchableOpacity>
-            </View>
+            </TouchableOpacity>
           </View>
 
           {/* ===== SHARE SECTION ===== */}
