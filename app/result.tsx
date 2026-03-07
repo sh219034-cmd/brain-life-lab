@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useQuiz } from "@/lib/quiz-context";
 import { getADHDTypeById } from "@/lib/adhd-types-master";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 const REDIRECT_URL = "https://lin.ee/bIms4B5";
 
@@ -215,48 +216,50 @@ export default function ResultScreen() {
             <Text className="text-lg font-bold text-foreground text-center mb-4">
               結果をシェアする
             </Text>
-            <View className="flex-row gap-3 mb-6">
+            <View className="flex-row gap-4 mb-6 justify-center items-center">
+              {/* X Button */}
               <TouchableOpacity
                 onPress={handleShareX}
                 style={{
                   backgroundColor: '#111111',
-                  borderRadius: 24,
-                  paddingVertical: 12,
-                  paddingHorizontal: 16,
-                  flex: 1,
+                  borderRadius: 50,
+                  width: 56,
+                  height: 56,
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
-                <Text className="text-white text-center font-bold text-sm">
-                  X
-                </Text>
+                <MaterialIcons name="close" size={28} color="white" />
               </TouchableOpacity>
+
+              {/* LINE Button */}
               <TouchableOpacity
                 onPress={handleShareLine}
                 style={{
                   backgroundColor: '#06C755',
-                  borderRadius: 24,
-                  paddingVertical: 12,
-                  paddingHorizontal: 16,
-                  flex: 1,
+                  borderRadius: 50,
+                  width: 56,
+                  height: 56,
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
-                <Text className="text-white text-center font-bold text-sm">
-                  LINE
-                </Text>
+                <MaterialIcons name="chat-bubble" size={28} color="white" />
               </TouchableOpacity>
+
+              {/* Instagram Button */}
               <TouchableOpacity
                 onPress={handleShareInstagram}
                 style={{
                   backgroundColor: '#E1306C',
-                  borderRadius: 24,
-                  paddingVertical: 12,
-                  paddingHorizontal: 16,
-                  flex: 1,
+                  borderRadius: 50,
+                  width: 56,
+                  height: 56,
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
-                <Text className="text-white text-center font-bold text-sm">
-                  Instagram
-                </Text>
+                <MaterialIcons name="photo-camera" size={28} color="white" />
               </TouchableOpacity>
             </View>
           </View>
