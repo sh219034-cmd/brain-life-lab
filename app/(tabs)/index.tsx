@@ -22,19 +22,12 @@ export default function HomeScreen() {
     <ScreenContainer containerClassName="bg-background" className="p-0">
       <ScrollView
         ref={scrollViewRef}
-        contentContainerStyle={{ flexGrow: 1, paddingBottom: 80 }}
+        contentContainerStyle={{ flexGrow: 1 }}
         scrollEventThrottle={16}
       >
         {/* ===== HERO IMAGE SECTION ===== */}
         {/* 画像差し替え箇所: ここにヒーロー画像を配置 */}
-        <View className="w-full bg-gradient-to-b from-blue-100 to-purple-100 px-4 py-6">
-          <View className="rounded-2xl overflow-hidden bg-gray-200 aspect-video items-center justify-center">
-            {/* プレースホルダー: 12キャラクター集合画像を配置予定 */}
-            <Text className="text-gray-500 text-sm">
-              12キャラクター集合画像{"\n"}(差し替え予定)
-            </Text>
-          </View>
-        </View>
+        {/* 画像未設定時は非表示 */}
 
         {/* ===== FIRST VIEW SECTION ===== */}
         <View className="bg-gradient-to-b from-blue-50 to-background flex items-center justify-center px-6 py-10">
@@ -45,7 +38,7 @@ export default function HomeScreen() {
 
           {/* サブコピー */}
           <Text className="text-lg text-foreground text-center leading-relaxed mb-8">
-            あなたの思考のクセ・強み・弱みが{"\n"}3分でわかる
+            あなたのADHD脳は弱みじゃない。{"\n"}強みに変える思考タイプが3分でわかる
           </Text>
 
           {/* メインCTAボタン */}
@@ -239,22 +232,7 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      {/* ===== FIXED BOTTOM CTA ===== */}
-      <View
-        className="absolute bottom-0 left-0 right-0 bg-white border-t border-border px-4 py-3"
-        style={{
-          paddingBottom: Math.max(insets.bottom, 12),
-        }}
-      >
-        <TouchableOpacity
-          onPress={handleStartQuiz}
-          className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-4 px-4 shadow-lg active:opacity-85"
-        >
-          <Text className="text-white text-base font-bold text-center">
-            3分で診断する
-          </Text>
-        </TouchableOpacity>
-      </View>
+      {/* 下部固定CTA は削除（メインCTAボタンで対応） */}
     </ScreenContainer>
   );
 }
