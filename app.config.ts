@@ -28,11 +28,11 @@ const schemeFromBundleId = `manus${timestamp}`;
 
 const env = {
   // App branding - update these values directly (do not use env vars)
-  appName: "脳と人生の研究所 | ADHD×MBTI診断",
+  appName: "脳と人生の研究所",
   appSlug: "brain-life-lab-app",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "",
+  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/icon-Dg4c3dyDkTHjjTZV76Xx9u.webp",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
