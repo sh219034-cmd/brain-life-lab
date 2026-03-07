@@ -1,4 +1,4 @@
-import { ScrollView, Text, View, TouchableOpacity, Image, useWindowDimensions, Linking } from "react-native";
+import { ScrollView, Text, View, TouchableOpacity, Image, Share, Linking, useWindowDimensions } from "react-native";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -26,14 +26,27 @@ export default function HomeScreen() {
         scrollEventThrottle={16}
       >
         {/* ===== HERO IMAGE SECTION ===== */}
-        {/* 画像差し替え箇所: ここにヒーロー画像を配置 */}
-        {/* 画像未設定時は非表示 */}
+        <View className="w-full bg-gradient-to-b from-blue-100 to-purple-100 px-4 py-6">
+          <Image
+            source={require("@/assets/hero-image.png")}
+            style={{
+              width: "100%",
+              height: 200,
+              borderRadius: 16,
+            }}
+            resizeMode="cover"
+          />
+        </View>
 
         {/* ===== FIRST VIEW SECTION ===== */}
         <View className="bg-gradient-to-b from-blue-50 to-background flex items-center justify-center px-6 py-10">
           {/* タイトル */}
-          <Text className="text-4xl font-bold text-primary text-center leading-tight mb-3">
-            ADHD脳タイプ12
+          <Text className="text-5xl font-bold text-primary text-center leading-tight mb-2">
+            脳と人生の研究所
+          </Text>
+          {/* サブタイトル */}
+          <Text className="text-2xl font-semibold text-primary text-center mb-6">
+            ADHD脳タイプ12診断
           </Text>
 
           {/* サブコピー */}
@@ -145,7 +158,7 @@ export default function HomeScreen() {
         <View className="bg-white px-6 py-10">
           {/* 一覧見出し */}
           <Text className="text-2xl font-bold text-foreground mb-2 text-center">
-            ADHD脳タイプ12をチェック
+            ADHD脳タイプ12
           </Text>
           <Text className="text-sm text-muted text-center mb-6">
             あなたの脳タイプはどれ？
