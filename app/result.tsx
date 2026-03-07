@@ -45,50 +45,60 @@ export default function ResultScreen() {
     router.replace("./" as any);
   };
 
+  const character = getADHDCharacter(state.result?.adhdTypeId);
+
   return (
     <ScreenContainer containerClassName="bg-gradient-to-b from-background to-blue-50" className="p-6">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         {/* Result Card */}
-        <View className="bg-white rounded-3xl p-6 shadow-lg mb-8 mt-4">
+        <View
+          className="rounded-3xl p-6 shadow-lg mb-8 mt-4"
+          style={{ backgroundColor: character?.color || "#ffffff" }}
+        >
           {/* Badge */}
           <View className="self-center mb-4">
             <View className="bg-sub-accent rounded-full px-4 py-2">
-              <Text className="text-xs font-bold text-foreground">診断結果</Text>
+              <Text className="text-xs font-bold" style={{ color: character?.textColor || "#11181C" }}>
+                診断結果
+              </Text>
             </View>
           </View>
 
           {/* Result Type */}
-          <Text className="text-2xl font-bold text-primary text-center mb-6 leading-relaxed">
+          <Text
+            className="text-2xl font-bold text-center mb-6 leading-relaxed"
+            style={{ color: character?.textColor || "#0a7ea4" }}
+          >
             {state.result.adhdType}
             {"\n"}× {state.result.mbti}
           </Text>
 
           {/* Character Image */}
-          {(() => {
-            const character = getADHDCharacter(state.result?.adhdType);
-            return character ? (
-              <View className="self-center mb-6">
-                <Image
-                  source={{ uri: character.imageUrl }}
-                  style={{
-                    width: 180,
-                    height: 180,
-                    borderRadius: 20,
-                  }}
-                  resizeMode="contain"
-                />
-              </View>
-            ) : null;
-          })()}
+          {character ? (
+            <View className="self-center mb-6">
+              <Image
+                source={{ uri: character.imageUrl }}
+                style={{
+                  width: 180,
+                  height: 180,
+                  borderRadius: 20,
+                }}
+                resizeMode="contain"
+              />
+            </View>
+          ) : null}
 
           {/* One Liner */}
-          <Text className="text-sm text-muted italic text-center mb-6">
+          <Text
+            className="text-sm italic text-center mb-6"
+            style={{ color: character?.textColor || "#687076", opacity: 0.9 }}
+          >
             {state.result.oneLiner}
           </Text>
 
           {/* Description */}
-          <View className="bg-gray-50 rounded-2xl p-5 mb-6">
-            <Text className="text-sm text-foreground leading-relaxed">
+          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: character?.color ? `${character.color}20` : "#f5f5f5" }}>
+            <Text className="text-sm leading-relaxed" style={{ color: character?.textColor || "#11181C" }}>
               {state.result.adhdDesc}
             </Text>
           </View>

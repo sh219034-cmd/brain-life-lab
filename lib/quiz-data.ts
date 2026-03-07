@@ -31,6 +31,7 @@ export interface QuizScores {
 
 export interface QuizResult {
   adhdType: string;
+  adhdTypeId: string; // "1"～"5"
   adhdDesc: string;
   mbti: string;
   oneLiner: string;
@@ -192,6 +193,7 @@ export function generateResult(scores: QuizScores): QuizResult {
 
   return {
     adhdType: adhdInfo.name,
+    adhdTypeId: adhdId,
     adhdDesc: adhdInfo.desc,
     mbti,
     oneLiner,
