@@ -14,36 +14,36 @@ describe("ADHD Character Data", () => {
   it("should return correct character for ADHD_1", () => {
     const character = getADHDCharacter("1");
     expect(character).toBeDefined();
-    expect(character?.name).toBe("過集中クリエイター型");
-    expect(character?.color).toBe("#FFD93D");
+    expect(character?.name).toBe("ポップコーン脳");
+    expect(character?.color).toBe("#FFE4B5");
   });
 
   it("should return correct character for ADHD_2", () => {
     const character = getADHDCharacter("2");
     expect(character).toBeDefined();
-    expect(character?.name).toBe("思考暴走型");
-    expect(character?.color).toBe("#A8B5E8");
+    expect(character?.name).toBe("溶けるアイス脳");
+    expect(character?.color).toBe("#E0FFFF");
   });
 
   it("should return correct character for ADHD_3", () => {
     const character = getADHDCharacter("3");
     expect(character).toBeDefined();
-    expect(character?.name).toBe("エネルギー乱高下型");
-    expect(character?.color).toBe("#FF8C42");
+    expect(character?.name).toBe("コーヒー脳");
+    expect(character?.color).toBe("#D2B48C");
   });
 
   it("should return correct character for ADHD_4", () => {
     const character = getADHDCharacter("4");
     expect(character).toBeDefined();
-    expect(character?.name).toBe("実行機能欠損型");
-    expect(character?.color).toBe("#8B7355");
+    expect(character?.name).toBe("冷凍ピザ脳");
+    expect(character?.color).toBe("#FFE4E1");
   });
 
   it("should return correct character for ADHD_5", () => {
     const character = getADHDCharacter("5");
     expect(character).toBeDefined();
-    expect(character?.name).toBe("対人ストレス型");
-    expect(character?.color).toBe("#C7CEEA");
+    expect(character?.name).toBe("マシュマロ脳");
+    expect(character?.color).toBe("#FFF0F5");
   });
 
   it("should return null for invalid ADHD type", () => {

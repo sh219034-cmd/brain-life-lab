@@ -1,11 +1,12 @@
 /**
- * ADHD5タイプのキャラクター定義
+ * ADHD5タイプの食べ物キャラクター定義
  */
 
 export interface ADHDCharacter {
   id: string;
   type: string; // 1-5
   name: string;
+  foodName: string;
   description: string;
   color: string; // 背景色
   textColor: string; // テキスト色
@@ -16,47 +17,52 @@ export const ADHD_CHARACTERS: Record<string, ADHDCharacter> = {
   ADHD_1: {
     id: "ADHD_1",
     type: "1",
-    name: "過集中クリエイター型",
-    description: "直感と情熱で新しい世界を切り開く、予測不可能なクリエイター。ひらめきと集中力で素晴らしい成果を生み出します。",
-    color: "#FFD93D",
-    textColor: "#1a1a1a",
-    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_1_character-jmfwrFCxtQHKUwUnvguCqg.webp",
+    name: "ポップコーン脳",
+    foodName: "ポップコーン",
+    description: "思考がポンポン弾ける、アイデア型。ひらめきと集中力で素晴らしい成果を生み出します。",
+    color: "#FFE4B5",
+    textColor: "#8B4513",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_1_popcorn-JGXXW58vQEarZaywGEYf5b.webp",
   },
   ADHD_2: {
     id: "ADHD_2",
     type: "2",
-    name: "思考暴走型",
-    description: "次々と浮かぶアイデアに翻弄される、複雑な思考の持ち主。深い思考力を持つ一方で、決断に時間がかかることがあります。",
-    color: "#A8B5E8",
-    textColor: "#ffffff",
-    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_2_character-eNypyWJtGzDw6D5SH8rJvi.webp",
+    name: "溶けるアイス脳",
+    foodName: "アイスクリーム",
+    description: "気が散りやすい、複雑な思考の持ち主。深い思考力を持つ一方で、決断に時間がかかることがあります。",
+    color: "#E0FFFF",
+    textColor: "#006666",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_2_icecream-asfPuCGrfpuG8AnS4cJUpn.webp",
   },
   ADHD_3: {
     id: "ADHD_3",
     type: "3",
-    name: "エネルギー乱高下型",
-    description: "やる気と無気力が交互にやってくる、波状のエネルギーを持つタイプ。爆発的な行動と静寂が繰り返されます。",
-    color: "#FF8C42",
-    textColor: "#ffffff",
-    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_3_character-NK6e4YK8G8rgJrPKk7rHeR.webp",
+    name: "コーヒー脳",
+    foodName: "コーヒー",
+    description: "覚醒しないと動けない。爆発的な行動と静寂が繰り返されます。",
+    color: "#D2B48C",
+    textColor: "#654321",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_3_coffee-Wn6D4pK5wGWB4Wc6J2EVHU.webp",
   },
   ADHD_4: {
     id: "ADHD_4",
     type: "4",
-    name: "実行機能欠損型",
-    description: "やりたいことは多いが、なかなか始められない。計画は立てるが、実行に移すのが苦手です。",
-    color: "#8B7355",
-    textColor: "#ffffff",
-    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_4_character-ghL4j4scm7sXBS5cGdBJQB.webp",
+    name: "冷凍ピザ脳",
+    foodName: "冷凍ピザ",
+    description: "温まるまで遅い。でも動き出すと早い。計画は立てるが、実行に移すのが苦手です。",
+    color: "#FFE4E1",
+    textColor: "#8B0000",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_4_frozenPizza-CekPHwvNJXEGfXuoiFEtRZ.webp",
   },
   ADHD_5: {
     id: "ADHD_5",
     type: "5",
-    name: "対人ストレス型",
-    description: "人間関係で疲れやすい、敏感なタイプ。他人の反応に敏感で、深く傷つきやすい傾向があります。",
-    color: "#C7CEEA",
-    textColor: "#1a1a1a",
-    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_5_character-TXzTazSUBYsDSV5hwrtZU.webp",
+    name: "マシュマロ脳",
+    foodName: "マシュマロ",
+    description: "優しい、でも流されやすい。人間関係で疲れやすい、敏感なタイプです。",
+    color: "#FFF0F5",
+    textColor: "#8B008B",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663375747824/HwoL27jJaycCyvmiDAT9K2/adhd_5_marshmallow-neLqtDFxx2CF4c38eV4szs.webp",
   },
 };
 
