@@ -193,8 +193,8 @@ export default function ResultScreen() {
           </View>
 
           {/* Blur Box with CTA */}
-          <View className="relative rounded-2xl overflow-hidden mb-6 bg-gray-100 p-6 items-center justify-center min-h-32">
-            <View className="absolute inset-0 items-center justify-center bg-white bg-opacity-50">
+          <View className="relative rounded-2xl overflow-hidden mb-6 bg-gray-100 p-6 items-center justify-center min-h-40">
+            <View className="absolute inset-0 items-center justify-center bg-white bg-opacity-50 pt-8">
               <Text className="font-bold text-sm mb-2 text-center">
                 ＼ 特典配布中 ／
               </Text>
