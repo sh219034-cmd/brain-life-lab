@@ -40,8 +40,12 @@ export default function HomeScreen() {
 
         {/* ===== FIRST VIEW SECTION ===== */}
         <View className="bg-gradient-to-b from-blue-50 to-background flex items-center justify-center px-6 py-10">
+          {/* 小見出し */}
+          <Text className="text-sm text-muted text-center mb-3 tracking-widest">
+            Brain×Life LAB
+          </Text>
           {/* タイトル */}
-          <Text className="text-5xl font-bold text-primary text-center leading-tight mb-2">
+          <Text className="text-4xl font-bold text-primary text-center leading-tight mb-2">
             脳と人生の研究所
           </Text>
           {/* サブタイトル */}
@@ -57,7 +61,7 @@ export default function HomeScreen() {
           {/* メインCTAボタン */}
           <TouchableOpacity
             onPress={handleStartQuiz}
-            className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-6 px-6 shadow-lg active:opacity-85 mb-4"
+            className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-8 px-6 shadow-lg active:opacity-85 mb-4"
           >
             <Text className="text-white text-lg font-bold text-center">
               無料で診断する
