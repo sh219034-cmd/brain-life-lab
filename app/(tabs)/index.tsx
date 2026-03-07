@@ -33,7 +33,7 @@ export default function HomeScreen() {
               脳と人生の{"\n"}研究所
             </Text>
             <Text className="text-xl text-accent font-light mt-2">
-              ADHD × MBTI 診断
+              ADHD脳診断
             </Text>
           </View>
 
@@ -112,10 +112,10 @@ export default function HomeScreen() {
             {/* Grid Item 2 */}
             <View className="flex-1 min-w-[45%] bg-gray-100 rounded-2xl p-4">
               <Text className="text-sm font-bold text-primary mb-2">
-                2. 思考タイプ
+                2. 思考特性
               </Text>
               <Text className="text-xs text-foreground leading-relaxed">
-                MBTIに基づき、あなたの認知や情報の処理法を特定。
+                あなたの思考の側面を理解し、情報処理のクセを特定。
               </Text>
             </View>
 
@@ -144,7 +144,7 @@ export default function HomeScreen() {
         {/* ADHD Character Types Section */}
         <View className="bg-white px-6 py-10">
           <Text className="text-lg font-bold text-foreground mb-6 text-center">
-            5つのADHDタイプ
+            ADHD脳12タイプ
           </Text>
 
           <View className="gap-4">
@@ -182,29 +182,29 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* ADHD × MBTI Explanation Section */}
+        {/* ADHD脳診断について */}
         <View className="bg-gray-50 px-6 py-10">
           <Text className="text-lg font-bold text-foreground mb-4">
-            ADHD × MBTI とは？
+            ADHD脳診断とは？
           </Text>
 
           <Text className="text-sm text-foreground leading-relaxed mb-3">
-            ADHD傾向は「行動や実行」に現れやすく、MBTIは「思考や価値観」に現れます。
+            あなたの脳は、特定のパターンを持っています。
           </Text>
 
           <Text className="text-sm text-foreground leading-relaxed mb-5">
-            この2つを掛け合わせることで、
+            この診断で、あなたの脳の特性を理解し、
             <Text className="font-bold">
-              「なぜ私はこう考えて、こう動いてしまうのか」
+              「自分らしい生き方」
             </Text>
-            という構造がクリアになり、単なる性格診断を超えた、具体的な行動改善の地図が手に入ります。
+            を見つけることができます。
           </Text>
 
           <View className="bg-white rounded-2xl p-4 border border-border">
             <Text className="text-sm text-foreground text-center leading-relaxed">
               自分を責めるのをやめ、{"\n"}
-              <Text className="font-bold">「脳の構造」</Text>
-              として人生をハックしましょう。
+              <Text className="font-bold">「脳の特性」</Text>
+              を活かして人生をハックしましょう。
             </Text>
           </View>
         </View>

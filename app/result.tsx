@@ -27,8 +27,8 @@ export default function ResultScreen() {
   const handleShare = async () => {
     try {
       if (!state.result) return;
-      const resultText = `${state.result.adhdType} × ${state.result.mbti}`;
-      const message = `【脳と人生の研究所】診断結果：${resultText}\n自分の脳の攻略法を知る。 #脳と人生の研究所 #ADHD #MBTI`;
+      const resultText = `${character?.name || state.result.adhdType}`;
+      const message = `【脳と人生の研究所】診断結果：${resultText}\n自分の脳の攻略法を知る。 #脳と人生の研究所 #ADHD脳診断`;
 
       await Share.share({
         message,
@@ -66,11 +66,16 @@ export default function ResultScreen() {
 
           {/* Result Type */}
           <Text
-            className="text-2xl font-bold text-center mb-6 leading-relaxed"
+            className="text-3xl font-bold text-center mb-2 leading-relaxed"
+            style={{ color: character?.textColor || "#0a7ea4" }}
+          >
+            {character?.name}
+          </Text>
+          <Text
+            className="text-lg text-center mb-6 leading-relaxed"
             style={{ color: character?.textColor || "#0a7ea4" }}
           >
             {state.result.adhdType}
-            {"\n"}× {state.result.mbti}
           </Text>
 
           {/* Character Image */}
