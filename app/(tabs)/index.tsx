@@ -74,41 +74,6 @@ export default function HomeScreen() {
           </Text>
         </View>
 
-        {/* ===== EMPATHY SECTION ===== */}
-        <View className="bg-white px-6 py-10 gap-5">
-          <Text className="text-xl font-bold text-foreground text-center mb-4">
-            こんな悩み、ありませんか？
-          </Text>
-
-          <View className="border-l-4 border-sub-accent pl-4 py-3">
-            <Text className="text-base text-foreground leading-relaxed">
-              やる気はあるのに、なぜか着手できない
-            </Text>
-          </View>
-
-          <View className="border-l-4 border-sub-accent pl-4 py-3">
-            <Text className="text-base text-foreground leading-relaxed">
-              考えすぎて結局動けず、一日が終わる
-            </Text>
-          </View>
-
-          <View className="border-l-4 border-sub-accent pl-4 py-3">
-            <Text className="text-base text-foreground leading-relaxed">
-              好きなことには集中できるが、それ以外が苦痛
-            </Text>
-          </View>
-
-          <View className="border-l-4 border-sub-accent pl-4 py-3">
-            <Text className="text-base text-foreground leading-relaxed">
-              人一倍疲れやすく、エネルギーの波が激しい
-            </Text>
-          </View>
-
-          <Text className="text-sm text-foreground leading-relaxed mt-4">
-            これらは「怠け」ではなく、脳の特性の現れ方かもしれません。ADHD傾向と言っても、その出方は人それぞれ。だからこそ、自分だけの「攻略法」が必要なのです。
-          </Text>
-        </View>
-
         {/* ===== WHAT YOU'LL LEARN SECTION ===== */}
         <View className="bg-background px-6 py-10">
           <Text className="text-xl font-bold text-foreground text-center mb-6">
@@ -156,6 +121,53 @@ export default function HomeScreen() {
               </Text>
             </View>
           </View>
+        </View>
+
+        {/* ===== EMPATHY SECTION ===== */}
+        <View className="bg-white px-6 py-10 gap-5">
+          <Text className="text-xl font-bold text-foreground text-center mb-4">
+            こんな悩み、ありませんか？
+          </Text>
+
+          <View className="border-l-4 border-sub-accent pl-4 py-3">
+            <Text className="text-base text-foreground leading-relaxed">
+              やる気はあるのに、なぜか着手できない
+            </Text>
+          </View>
+
+          <View className="border-l-4 border-sub-accent pl-4 py-3">
+            <Text className="text-base text-foreground leading-relaxed">
+              考えすぎて結局動けず、一日が終わる
+            </Text>
+          </View>
+
+          <View className="border-l-4 border-sub-accent pl-4 py-3">
+            <Text className="text-base text-foreground leading-relaxed">
+              好きなことには集中できるが、それ以外が苦痛
+            </Text>
+          </View>
+
+          <View className="border-l-4 border-sub-accent pl-4 py-3">
+            <Text className="text-base text-foreground leading-relaxed">
+              人一倍疲れやすく、エネルギーの波が激しい
+            </Text>
+          </View>
+
+          <Text className="text-sm text-foreground leading-relaxed mt-4">
+            これらは「怠け」ではなく、脳の特性の現れ方かもしれません。ADHD傾向と言っても、その出方は人それぞれ。だからこそ、自分だけの「攻略法」が必要なのです。
+          </Text>
+        </View>
+
+        {/* ===== 2つ目の診断ボタン ===== */}
+        <View className="bg-white px-6 py-8 items-center">
+          <TouchableOpacity
+            onPress={handleStartQuiz}
+            className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-8 px-6 shadow-lg active:opacity-85"
+          >
+            <Text className="text-white text-lg font-bold text-center">
+              無料で診断する
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {/* ===== ADHD脳12タイプ一覧セクション ===== */}
@@ -207,6 +219,18 @@ export default function HomeScreen() {
               </View>
             ))}
           </View>
+        </View>
+
+        {/* ===== 3つ目の診断ボタン ===== */}
+        <View className="bg-white px-6 py-8 items-center">
+          <TouchableOpacity
+            onPress={handleStartQuiz}
+            className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-8 px-6 shadow-lg active:opacity-85"
+          >
+            <Text className="text-white text-lg font-bold text-center">
+              無料で診断する
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {/* ===== ABOUT SECTION ===== */}
