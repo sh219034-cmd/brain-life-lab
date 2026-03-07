@@ -1,8 +1,8 @@
-import { ScrollView, Text, View, TouchableOpacity, Linking, Share, Image } from "react-native";
+import { ScrollView, Text, View, TouchableOpacity, Image, Share, Linking } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useQuiz } from "@/lib/quiz-context";
-import { getADHDCharacter } from "@/lib/adhd-character-data";
+import { getADHDTypeById } from "@/lib/adhd-types-master";
 
 const REDIRECT_URL = "https://lin.ee/bIms4B5";
 
@@ -20,15 +20,25 @@ export default function ResultScreen() {
     );
   }
 
+  const adhdType = getADHDTypeById(parseInt(state.result.adhdTypeId, 10));
+
+  if (!adhdType) {
+    return (
+      <ScreenContainer>
+        <View className="flex-1 items-center justify-center">
+          <Text className="text-foreground">診断結果が見つかりません</Text>
+        </View>
+      </ScreenContainer>
+    );
+  }
+
   const handleGetGuide = () => {
     Linking.openURL(REDIRECT_URL);
   };
 
   const handleShare = async () => {
     try {
-      if (!state.result) return;
-      const resultText = `${character?.name || state.result.adhdType}`;
-      const message = `【脳と人生の研究所】診断結果：${resultText}\n自分の脳の攻略法を知る。 #脳と人生の研究所 #ADHD脳診断`;
+      const message = `【脳と人生の研究所】診断結果：${adhdType.name}\n${adhdType.type}\n\n自分の脳の攻略法を知る。 #脳と人生の研究所 #ADHD脳診断`;
 
       await Share.share({
         message,
@@ -45,68 +55,89 @@ export default function ResultScreen() {
     router.replace("./" as any);
   };
 
-  const character = getADHDCharacter(state.result?.adhdTypeId);
-
   return (
     <ScreenContainer containerClassName="bg-gradient-to-b from-background to-blue-50" className="p-6">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         {/* Result Card */}
         <View
           className="rounded-3xl p-6 shadow-lg mb-8 mt-4"
-          style={{ backgroundColor: character?.color || "#ffffff" }}
+          style={{ backgroundColor: adhdType.color }}
         >
           {/* Badge */}
           <View className="self-center mb-4">
             <View className="bg-sub-accent rounded-full px-4 py-2">
-              <Text className="text-xs font-bold" style={{ color: character?.textColor || "#11181C" }}>
+              <Text className="text-xs font-bold" style={{ color: adhdType.textColor }}>
                 診断結果
               </Text>
             </View>
           </View>
 
-          {/* Result Type */}
+          {/* Character Image */}
+          <View className="self-center mb-6">
+            <Image
+              source={{ uri: adhdType.imageUrl }}
+              style={{
+                width: 180,
+                height: 180,
+                borderRadius: 20,
+              }}
+              resizeMode="contain"
+            />
+          </View>
+
+          {/* Result Type - 2行表示 */}
           <View className="items-center mb-6">
             <Text
               className="text-3xl font-bold text-center mb-1 leading-relaxed"
-              style={{ color: character?.textColor || "#0a7ea4" }}
+              style={{ color: adhdType.textColor }}
             >
-              {character?.name}
+              {adhdType.name}
             </Text>
             <Text
               className="text-lg text-center leading-relaxed"
-              style={{ color: character?.textColor || "#0a7ea4" }}
+              style={{ color: adhdType.textColor }}
             >
-              {character?.description}
+              {adhdType.type}
             </Text>
           </View>
 
-          {/* Character Image */}
-          {character ? (
-            <View className="self-center mb-6">
-              <Image
-                source={{ uri: character.imageUrl }}
-                style={{
-                  width: 180,
-                  height: 180,
-                  borderRadius: 20,
-                }}
-                resizeMode="contain"
-              />
-            </View>
-          ) : null}
+          {/* 特徴 */}
+          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+              特徴
+            </Text>
+            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              {adhdType.description}
+            </Text>
+          </View>
 
-          {/* One Liner */}
-          <Text
-            className="text-sm italic text-center mb-6"
-            style={{ color: character?.textColor || "#687076", opacity: 0.9 }}
-          >
-            {state.result.oneLiner}
-          </Text>
+          {/* 強み */}
+          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+              強み
+            </Text>
+            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              {adhdType.strengths}
+            </Text>
+          </View>
 
-          {/* Description */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: character?.color ? `${character.color}20` : "#f5f5f5" }}>
-            <Text className="text-sm leading-relaxed" style={{ color: character?.textColor || "#11181C" }}>
-              {state.result.adhdDesc}
+          {/* 弱み */}
+          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+              弱み
+            </Text>
+            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              {adhdType.weaknesses}
+            </Text>
+          </View>
+
+          {/* 向いてる環境 */}
+          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+              向いてる環境
+            </Text>
+            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              {adhdType.environment}
             </Text>
           </View>
 

@@ -1,9 +1,9 @@
-import { ScrollView, Text, View, TouchableOpacity, useWindowDimensions, Image } from "react-native";
+import { ScrollView, Text, View, TouchableOpacity, Image, useWindowDimensions } from "react-native";
 import { useEffect, useRef } from "react";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useQuiz } from "@/lib/quiz-context";
-import { getAllADHDCharacters } from "@/lib/adhd-character-data";
+import { getAllADHDTypes } from "@/lib/adhd-types-master";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -141,21 +141,21 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* ADHD Character Types Section */}
+        {/* ADHD脳12タイプ一覧セクション */}
         <View className="bg-white px-6 py-10">
-          <Text className="text-lg font-bold text-foreground mb-6 text-center">
+          <Text className="text-2xl font-bold text-foreground mb-6 text-center">
             ADHD脳12タイプ
           </Text>
 
           <View className="gap-4">
-            {getAllADHDCharacters().map((character) => (
+            {getAllADHDTypes().map((adhdType) => (
               <View
-                key={character.id}
+                key={adhdType.id}
                 className="rounded-2xl p-4 flex-row items-center gap-4"
-                style={{ backgroundColor: character.color }}
+                style={{ backgroundColor: adhdType.color }}
               >
                 <Image
-                  source={{ uri: character.imageUrl }}
+                  source={{ uri: adhdType.imageUrl }}
                   style={{
                     width: 80,
                     height: 80,
@@ -165,16 +165,22 @@ export default function HomeScreen() {
                 />
                 <View className="flex-1">
                   <Text
-                    className="font-bold text-sm mb-1"
-                    style={{ color: character.textColor }}
+                    className="font-bold text-base mb-1"
+                    style={{ color: adhdType.textColor }}
                   >
-                    {character.name}
+                    {adhdType.name}
+                  </Text>
+                  <Text
+                    className="text-xs font-semibold mb-2"
+                    style={{ color: adhdType.textColor, opacity: 0.8 }}
+                  >
+                    {adhdType.type}
                   </Text>
                   <Text
                     className="text-xs leading-relaxed"
-                    style={{ color: character.textColor, opacity: 0.9 }}
+                    style={{ color: adhdType.textColor, opacity: 0.9 }}
                   >
-                    {character.description}
+                    {adhdType.description}
                   </Text>
                 </View>
               </View>
