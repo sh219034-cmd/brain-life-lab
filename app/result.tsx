@@ -57,6 +57,12 @@ export default function ResultScreen() {
             </View>
           </View>
 
+          {/* Result Type */}
+          <Text className="text-2xl font-bold text-primary text-center mb-6 leading-relaxed">
+            {state.result.adhdType}
+            {"\n"}× {state.result.mbti}
+          </Text>
+
           {/* Character Image */}
           {(() => {
             const character = getADHDCharacter(state.result?.adhdType);
@@ -65,8 +71,8 @@ export default function ResultScreen() {
                 <Image
                   source={{ uri: character.imageUrl }}
                   style={{
-                    width: 200,
-                    height: 200,
+                    width: 180,
+                    height: 180,
                     borderRadius: 20,
                   }}
                   resizeMode="contain"
@@ -74,12 +80,6 @@ export default function ResultScreen() {
               </View>
             ) : null;
           })()}
-
-          {/* Result Type */}
-          <Text className="text-2xl font-bold text-primary text-center mb-3 leading-relaxed">
-            {state.result.adhdType}
-            {"\n"}× {state.result.mbti}
-          </Text>
 
           {/* One Liner */}
           <Text className="text-sm text-muted italic text-center mb-6">
