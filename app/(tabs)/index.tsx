@@ -1,6 +1,7 @@
-import { ScrollView, Text, View, TouchableOpacity, Image, useWindowDimensions } from "react-native";
-import { useEffect, useRef } from "react";
+import { ScrollView, Text, View, TouchableOpacity, Image, useWindowDimensions, Linking } from "react-native";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ScreenContainer } from "@/components/screen-container";
 import { useQuiz } from "@/lib/quiz-context";
 import { getAllADHDTypes } from "@/lib/adhd-types-master";
@@ -10,6 +11,7 @@ export default function HomeScreen() {
   const { dispatch } = useQuiz();
   const scrollViewRef = useRef<ScrollView>(null);
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
 
   const handleStartQuiz = () => {
     dispatch({ type: "START_QUIZ" });
@@ -20,44 +22,49 @@ export default function HomeScreen() {
     <ScreenContainer containerClassName="bg-background" className="p-0">
       <ScrollView
         ref={scrollViewRef}
-        contentContainerStyle={{ flexGrow: 1 }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 80 }}
         scrollEventThrottle={16}
       >
-        {/* First View Section */}
-        <View className="min-h-screen bg-gradient-to-b from-background to-blue-50 flex items-center justify-center px-6 py-12">
-          <View className="items-center gap-2 mb-8">
-            <Text className="text-sm font-bold text-primary tracking-widest">
-              BRAIN & LIFE LAB
-            </Text>
-            <Text className="text-5xl font-bold text-primary text-center leading-tight">
-              脳と人生の{"\n"}研究所
-            </Text>
-            <Text className="text-xl text-accent font-light mt-2">
-              ADHD脳診断
+        {/* ===== HERO IMAGE SECTION ===== */}
+        {/* 画像差し替え箇所: ここにヒーロー画像を配置 */}
+        <View className="w-full bg-gradient-to-b from-blue-100 to-purple-100 px-4 py-6">
+          <View className="rounded-2xl overflow-hidden bg-gray-200 aspect-video items-center justify-center">
+            {/* プレースホルダー: 12キャラクター集合画像を配置予定 */}
+            <Text className="text-gray-500 text-sm">
+              12キャラクター集合画像{"\n"}(差し替え予定)
             </Text>
           </View>
+        </View>
 
-          <View className="gap-6 mb-8 max-w-md">
-            <Text className="text-center text-base text-foreground leading-relaxed">
-              「頑張れない」のではなく、{"\n"}やり方が合っていないだけかもしれない。{"\n\n"}あなたの脳の使い方を知れば、{"\n"}人生はもっと攻略しやすくなる。
-            </Text>
-          </View>
+        {/* ===== FIRST VIEW SECTION ===== */}
+        <View className="bg-gradient-to-b from-blue-50 to-background flex items-center justify-center px-6 py-10">
+          {/* タイトル */}
+          <Text className="text-4xl font-bold text-primary text-center leading-tight mb-3">
+            ADHD脳タイプ12
+          </Text>
 
+          {/* サブコピー */}
+          <Text className="text-lg text-foreground text-center leading-relaxed mb-8">
+            あなたの思考のクセ・強み・弱みが{"\n"}3分でわかる
+          </Text>
+
+          {/* メインCTAボタン */}
           <TouchableOpacity
             onPress={handleStartQuiz}
-            className="w-full max-w-xs bg-gradient-to-r from-accent to-purple-400 rounded-full py-5 px-6 shadow-lg active:opacity-90"
+            className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-6 px-6 shadow-lg active:opacity-85 mb-4"
           >
             <Text className="text-white text-lg font-bold text-center">
               無料で診断する
             </Text>
           </TouchableOpacity>
 
-          <Text className="text-xs text-muted mt-4">
-            登録不要・スマホで3分
+          {/* 補足文 */}
+          <Text className="text-sm text-muted text-center">
+            全12タイプ / スマホで簡単 / 登録不要
           </Text>
         </View>
 
-        {/* Empathy Section */}
+        {/* ===== EMPATHY SECTION ===== */}
         <View className="bg-white px-6 py-10 gap-5">
           <Text className="text-xl font-bold text-foreground text-center mb-4">
             こんな悩み、ありませんか？
@@ -92,7 +99,7 @@ export default function HomeScreen() {
           </Text>
         </View>
 
-        {/* What You'll Learn Section */}
+        {/* ===== WHAT YOU'LL LEARN SECTION ===== */}
         <View className="bg-background px-6 py-10">
           <Text className="text-xl font-bold text-foreground text-center mb-6">
             この診断でわかること
@@ -141,43 +148,47 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* ADHD脳12タイプ一覧セクション */}
+        {/* ===== ADHD脳12タイプ一覧セクション ===== */}
         <View className="bg-white px-6 py-10">
-          <Text className="text-2xl font-bold text-foreground mb-6 text-center">
-            ADHD脳12タイプ
+          {/* 一覧見出し */}
+          <Text className="text-2xl font-bold text-foreground mb-2 text-center">
+            ADHD脳タイプ12をチェック
+          </Text>
+          <Text className="text-sm text-muted text-center mb-6">
+            あなたの脳タイプはどれ？
           </Text>
 
           <View className="gap-4">
             {getAllADHDTypes().map((adhdType) => (
               <View
                 key={adhdType.id}
-                className="rounded-2xl p-4 flex-row items-center gap-4"
+                className="rounded-2xl p-5 flex-row items-center gap-4"
                 style={{ backgroundColor: adhdType.color }}
               >
                 <Image
                   source={adhdType.imageUrl}
                   style={{
-                    width: 80,
-                    height: 80,
+                    width: 90,
+                    height: 90,
                     borderRadius: 12,
                   }}
                   resizeMode="contain"
                 />
                 <View className="flex-1">
                   <Text
-                    className="font-bold text-base mb-1"
+                    className="font-bold text-lg mb-1"
                     style={{ color: adhdType.textColor }}
                   >
                     {adhdType.name}
                   </Text>
                   <Text
-                    className="text-xs font-semibold mb-2"
-                    style={{ color: adhdType.textColor, opacity: 0.8 }}
+                    className="text-sm font-semibold mb-2"
+                    style={{ color: adhdType.textColor, opacity: 0.85 }}
                   >
                     {adhdType.type}
                   </Text>
                   <Text
-                    className="text-xs leading-relaxed"
+                    className="text-sm leading-relaxed"
                     style={{ color: adhdType.textColor, opacity: 0.9 }}
                   >
                     {adhdType.description}
@@ -188,10 +199,10 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* ADHD脳診断について */}
+        {/* ===== ABOUT SECTION ===== */}
         <View className="bg-gray-50 px-6 py-10">
           <Text className="text-lg font-bold text-foreground mb-4">
-            ADHD脳診断とは？
+            ADHD脳タイプ12とは？
           </Text>
 
           <Text className="text-sm text-foreground leading-relaxed mb-3">
@@ -215,11 +226,35 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        {/* ===== DISCLAIMER ===== */}
+        <View className="bg-white px-6 py-8 items-center border-t border-border">
+          <Text className="text-xs text-muted text-center leading-relaxed">
+            ※本診断は自己理解のためのコンテンツであり、医療上の診断を行うものではありません。
+          </Text>
+        </View>
+
         {/* Footer */}
         <View className="bg-gray-100 px-6 py-8 items-center">
           <Text className="text-xs text-muted">© 脳と人生の研究所</Text>
         </View>
       </ScrollView>
+
+      {/* ===== FIXED BOTTOM CTA ===== */}
+      <View
+        className="absolute bottom-0 left-0 right-0 bg-white border-t border-border px-4 py-3"
+        style={{
+          paddingBottom: Math.max(insets.bottom, 12),
+        }}
+      >
+        <TouchableOpacity
+          onPress={handleStartQuiz}
+          className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-4 px-4 shadow-lg active:opacity-85"
+        >
+          <Text className="text-white text-base font-bold text-center">
+            3分で診断する
+          </Text>
+        </TouchableOpacity>
+      </View>
     </ScreenContainer>
   );
 }

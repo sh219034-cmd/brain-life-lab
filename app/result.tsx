@@ -38,7 +38,7 @@ export default function ResultScreen() {
 
   const handleShare = async () => {
     try {
-      const message = `【脳と人生の研究所】診断結果：${adhdType.name}\n${adhdType.type}\n\n自分の脳の攻略法を知る。 #脳と人生の研究所 #ADHD脳診断`;
+      const message = `【脳と人生の研究所】診断結果：${adhdType.name}\n${adhdType.type}\n\n自分の脳の攻略法を知る。 #脳と人生の研究所 #ADHD脳タイプ12`;
 
       await Share.share({
         message,
@@ -72,7 +72,7 @@ export default function ResultScreen() {
             </View>
           </View>
 
-          {/* Character Image */}
+          {/* ===== 1. Character Image ===== */}
           <View className="self-center mb-6">
             <Image
               source={adhdType.imageUrl}
@@ -85,7 +85,7 @@ export default function ResultScreen() {
             />
           </View>
 
-          {/* Result Type - 2行表示 */}
+          {/* ===== 2. Brain Type Name & 3. Type Label ===== */}
           <View className="items-center mb-6">
             <Text
               className="text-3xl font-bold text-center mb-1 leading-relaxed"
@@ -101,7 +101,7 @@ export default function ResultScreen() {
             </Text>
           </View>
 
-          {/* 特徴 */}
+          {/* ===== 4. Characteristics ===== */}
           <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
             <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
               特徴
@@ -111,7 +111,7 @@ export default function ResultScreen() {
             </Text>
           </View>
 
-          {/* 強み */}
+          {/* ===== 5. Strengths ===== */}
           <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
             <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
               強み
@@ -121,7 +121,7 @@ export default function ResultScreen() {
             </Text>
           </View>
 
-          {/* 弱み */}
+          {/* ===== 6. Weaknesses ===== */}
           <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
             <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
               弱み
@@ -131,13 +131,35 @@ export default function ResultScreen() {
             </Text>
           </View>
 
-          {/* 向いてる環境 */}
+          {/* ===== 7. Suitable Environment ===== */}
           <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
             <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
               向いてる環境
             </Text>
             <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
               {adhdType.environment}
+            </Text>
+          </View>
+
+          {/* ===== 8. Recommended Measures ===== */}
+          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+              おすすめ対策
+            </Text>
+            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              {/* 対策内容はタイプごとに異なります。ここはマスターデータから取得可能な項目です */}
+              あなたの脳タイプに合わせた対策方法は、タイプ別攻略ガイドで詳しく解説しています。
+            </Text>
+          </View>
+
+          {/* ===== 9. Compatible Work Style ===== */}
+          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+              相性のいい働き方
+            </Text>
+            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              {/* 働き方はタイプごとに異なります。ここはマスターデータから取得可能な項目です */}
+              あなたのタイプに合った働き方のコツは、タイプ別攻略ガイドで詳しく解説しています。
             </Text>
           </View>
 
@@ -161,36 +183,36 @@ export default function ResultScreen() {
             </View>
           </View>
 
-          {/* Share Section */}
+          {/* ===== 10. Next Navigation Button ===== */}
           <View className="border-t border-gray-200 pt-6">
             <Text className="text-xs text-muted text-center mb-3">
               結果をシェアして自己理解を深める
             </Text>
             <TouchableOpacity
               onPress={handleShare}
-              className="bg-blue-400 rounded-full py-3 px-6"
+              className="bg-blue-400 rounded-full py-3 px-6 mb-4"
             >
               <Text className="text-white text-center font-bold text-sm">
                 Xでシェア
               </Text>
             </TouchableOpacity>
+            <TouchableOpacity
+              onPress={handleReset}
+              className="bg-gray-200 rounded-full py-3 px-6"
+            >
+              <Text className="text-foreground text-center font-semibold text-sm">
+                もう一度診断する
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
 
-        {/* Disclaimer */}
-        <Text className="text-xs text-muted text-center mb-8 px-4">
-          ※この診断は自己理解のヒントを提供するものであり、医学的診断に代わるものではありません。
-        </Text>
-
-        {/* Reset Button */}
-        <TouchableOpacity
-          onPress={handleReset}
-          className="bg-gray-200 rounded-full py-3 px-6 mb-8"
-        >
-          <Text className="text-foreground text-center font-semibold">
-            もう一度診断する
+        {/* ===== DISCLAIMER ===== */}
+        <View className="bg-white rounded-2xl p-4 border border-border mb-8 mx-4">
+          <Text className="text-xs text-muted text-center leading-relaxed">
+            ※本診断は自己理解のためのコンテンツであり、医療上の診断を行うものではありません。
           </Text>
-        </TouchableOpacity>
+        </View>
       </ScrollView>
     </ScreenContainer>
   );
