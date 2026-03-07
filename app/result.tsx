@@ -65,18 +65,20 @@ export default function ResultScreen() {
           </View>
 
           {/* Result Type */}
-          <Text
-            className="text-3xl font-bold text-center mb-2 leading-relaxed"
-            style={{ color: character?.textColor || "#0a7ea4" }}
-          >
-            {character?.name}
-          </Text>
-          <Text
-            className="text-lg text-center mb-6 leading-relaxed"
-            style={{ color: character?.textColor || "#0a7ea4" }}
-          >
-            {state.result.adhdType}
-          </Text>
+          <View className="items-center mb-6">
+            <Text
+              className="text-3xl font-bold text-center mb-1 leading-relaxed"
+              style={{ color: character?.textColor || "#0a7ea4" }}
+            >
+              {character?.name}
+            </Text>
+            <Text
+              className="text-lg text-center leading-relaxed"
+              style={{ color: character?.textColor || "#0a7ea4" }}
+            >
+              {character?.description}
+            </Text>
+          </View>
 
           {/* Character Image */}
           {character ? (
