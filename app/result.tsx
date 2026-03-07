@@ -1,7 +1,8 @@
-import { ScrollView, Text, View, TouchableOpacity, Linking, Share } from "react-native";
+import { ScrollView, Text, View, TouchableOpacity, Linking, Share, Image } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useQuiz } from "@/lib/quiz-context";
+import { getADHDCharacter } from "@/lib/adhd-character-data";
 
 const REDIRECT_URL = "https://lin.ee/bIms4B5";
 
@@ -55,6 +56,24 @@ export default function ResultScreen() {
               <Text className="text-xs font-bold text-foreground">診断結果</Text>
             </View>
           </View>
+
+          {/* Character Image */}
+          {(() => {
+            const character = getADHDCharacter(state.result?.adhdType);
+            return character ? (
+              <View className="self-center mb-6">
+                <Image
+                  source={{ uri: character.imageUrl }}
+                  style={{
+                    width: 200,
+                    height: 200,
+                    borderRadius: 20,
+                  }}
+                  resizeMode="contain"
+                />
+              </View>
+            ) : null;
+          })()}
 
           {/* Result Type */}
           <Text className="text-2xl font-bold text-primary text-center mb-3 leading-relaxed">

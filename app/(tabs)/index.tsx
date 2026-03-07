@@ -1,8 +1,9 @@
-import { ScrollView, Text, View, TouchableOpacity, useWindowDimensions } from "react-native";
+import { ScrollView, Text, View, TouchableOpacity, useWindowDimensions, Image } from "react-native";
 import { useEffect, useRef } from "react";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useQuiz } from "@/lib/quiz-context";
+import { getAllADHDCharacters } from "@/lib/adhd-character-data";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -137,6 +138,47 @@ export default function HomeScreen() {
                 あなたに合った環境選びと、ストレス回避のヒント。
               </Text>
             </View>
+          </View>
+        </View>
+
+        {/* ADHD Character Types Section */}
+        <View className="bg-white px-6 py-10">
+          <Text className="text-lg font-bold text-foreground mb-6 text-center">
+            5つのADHDタイプ
+          </Text>
+
+          <View className="gap-4">
+            {getAllADHDCharacters().map((character) => (
+              <View
+                key={character.id}
+                className="rounded-2xl p-4 flex-row items-center gap-4"
+                style={{ backgroundColor: character.color }}
+              >
+                <Image
+                  source={{ uri: character.imageUrl }}
+                  style={{
+                    width: 80,
+                    height: 80,
+                    borderRadius: 12,
+                  }}
+                  resizeMode="contain"
+                />
+                <View className="flex-1">
+                  <Text
+                    className="font-bold text-sm mb-1"
+                    style={{ color: character.textColor }}
+                  >
+                    {character.name}
+                  </Text>
+                  <Text
+                    className="text-xs leading-relaxed"
+                    style={{ color: character.textColor, opacity: 0.9 }}
+                  >
+                    {character.description}
+                  </Text>
+                </View>
+              </View>
+            ))}
           </View>
         </View>
 
