@@ -218,7 +218,13 @@ export default function ResultScreen() {
             <View className="flex-row gap-3 mb-6">
               <TouchableOpacity
                 onPress={handleShareX}
-                className="flex-1 bg-black rounded-full py-3 px-4"
+                style={{
+                  backgroundColor: '#111111',
+                  borderRadius: 24,
+                  paddingVertical: 12,
+                  paddingHorizontal: 16,
+                  flex: 1,
+                }}
               >
                 <Text className="text-white text-center font-bold text-sm">
                   X
@@ -226,7 +232,13 @@ export default function ResultScreen() {
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={handleShareLine}
-                className="flex-1 bg-green-500 rounded-full py-3 px-4"
+                style={{
+                  backgroundColor: '#06C755',
+                  borderRadius: 24,
+                  paddingVertical: 12,
+                  paddingHorizontal: 16,
+                  flex: 1,
+                }}
               >
                 <Text className="text-white text-center font-bold text-sm">
                   LINE
@@ -234,7 +246,13 @@ export default function ResultScreen() {
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={handleShareInstagram}
-                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full py-3 px-4"
+                style={{
+                  backgroundColor: '#E1306C',
+                  borderRadius: 24,
+                  paddingVertical: 12,
+                  paddingHorizontal: 16,
+                  flex: 1,
+                }}
               >
                 <Text className="text-white text-center font-bold text-sm">
                   Instagram
