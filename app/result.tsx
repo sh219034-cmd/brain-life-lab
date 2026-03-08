@@ -115,19 +115,13 @@ export default function ResultScreen() {
             />
           </View>
 
-          {/* ===== 2. Brain Type Name & 3. Type Label & 4. Catchphrase ===== */}
+          {/* ===== 2. Brain Type Name & 3. Catchphrase ===== */}
           <View className="items-center mb-6">
             <Text
               className="text-3xl font-bold text-center mb-1 leading-relaxed"
               style={{ color: adhdType.textColor }}
             >
               {adhdType.name}
-            </Text>
-            <Text
-              className="text-lg text-center leading-relaxed mb-2"
-              style={{ color: adhdType.textColor }}
-            >
-              {adhdType.type}
             </Text>
             <Text
               className="text-sm text-center italic leading-relaxed"

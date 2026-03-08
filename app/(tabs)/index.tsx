@@ -50,7 +50,7 @@ export default function HomeScreen() {
           </Text>
           {/* サブタイトル */}
           <Text className="text-4xl font-semibold text-primary text-center mb-6">
-            ADHD脳タイプ12診断
+            脳タイプ診断
           </Text>
 
           {/* サブコピー */}
@@ -207,7 +207,7 @@ export default function HomeScreen() {
                     className="text-sm font-semibold mb-2"
                     style={{ color: adhdType.textColor, opacity: 0.85 }}
                   >
-                    {adhdType.type}
+                    {adhdType.catchphrase}
                   </Text>
                   <Text
                     className="text-sm leading-relaxed"
