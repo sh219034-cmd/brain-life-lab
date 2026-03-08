@@ -86,15 +86,15 @@ export default function ResultScreen() {
   };
 
   return (
-    <ScreenContainer containerClassName="bg-gradient-to-b from-background to-blue-50" className="p-6">
+    <ScreenContainer containerClassName="bg-background" className="p-0">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        {/* Result Card */}
+        {/* ===== RESULT SUMMARY CARD (Top Section) ===== */}
         <View
-          className="rounded-3xl p-6 shadow-lg mb-8 mt-4"
+          className="rounded-b-3xl p-8 shadow-lg mb-6 mt-0"
           style={{ backgroundColor: adhdType.color }}
         >
           {/* Badge */}
-          <View className="self-center mb-4">
+          <View className="self-center mb-6">
             <View className="bg-sub-accent rounded-full px-4 py-2">
               <Text className="text-xs font-bold" style={{ color: adhdType.textColor }}>
                 診断結果
@@ -116,156 +116,159 @@ export default function ResultScreen() {
           </View>
 
           {/* ===== 2. Brain Type Name & 3. Catchphrase ===== */}
-          <View className="items-center mb-6">
+          <View className="items-center mb-8">
             <Text
-              className="text-3xl font-bold text-center mb-1 leading-relaxed"
+              className="text-4xl font-bold text-center mb-3 leading-tight"
               style={{ color: adhdType.textColor }}
             >
               {adhdType.name}
             </Text>
             <Text
-              className="text-sm text-center italic leading-relaxed"
-              style={{ color: adhdType.textColor, opacity: 0.8 }}
+              className="text-base text-center italic leading-relaxed"
+              style={{ color: adhdType.textColor, opacity: 0.85 }}
             >
               「{adhdType.catchphrase}」
             </Text>
           </View>
 
           {/* ===== Population Percentage ===== */}
-          <View className="rounded-2xl p-4 mb-6 items-center" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-1" style={{ color: adhdType.textColor }}>
+          <View className="rounded-2xl p-5 items-center" style={{ backgroundColor: `${adhdType.color}50` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
               人口割合
             </Text>
-            <Text className="text-2xl font-bold" style={{ color: adhdType.textColor }}>
-              {adhdType.populationPercentage}%
+            <Text className="text-3xl font-bold mb-2" style={{ color: adhdType.textColor }}>
+              約{adhdType.populationPercentage}%
             </Text>
-            <Text className="text-xs mt-1" style={{ color: adhdType.textColor, opacity: 0.7 }}>
+            <Text className="text-xs text-center" style={{ color: adhdType.textColor, opacity: 0.75 }}>
               日本人口の約{adhdType.populationPercentage}%がこのタイプです
             </Text>
           </View>
+        </View>
 
+        {/* ===== DETAIL SECTIONS (White Background) ===== */}
+        <View className="px-6 pb-6 gap-5">
           {/* ===== 5. Characteristics ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-3 text-foreground">
               特徴
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.description}
             </Text>
           </View>
 
           {/* ===== Working Memory Structure Model ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
-              💭 脳の構造（WMSM）
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-3 text-foreground">
+              脳の構造（WMSM）
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.workingMemoryModel}
             </Text>
           </View>
 
           {/* ===== Behavior Mapping Model ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
-              🎯 行動パターン（MBM）
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-3 text-foreground">
+              行動パターン（MBM）
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.behaviorMappingModel}
             </Text>
           </View>
 
           {/* ===== 6. Strengths ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
-              ✨ 強み
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-4 text-foreground">
+              強み
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.strengths}
             </Text>
           </View>
 
           {/* ===== 7. Weaknesses ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
-              ⚠️ 弱み
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-4 text-foreground">
+              弱み
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.weaknesses}
             </Text>
           </View>
 
           {/* ===== Process Pass Model ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
-              🔄 情報処理プロセス（PPM）
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-3 text-foreground">
+              情報処理プロセス（PPM）
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.processPassModel}
             </Text>
           </View>
 
           {/* ===== Social Gap Explanation ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
-              🌍 社会とのズレ
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-3 text-foreground">
+              社会とのズレ
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.socialGapExplanation}
             </Text>
           </View>
 
           {/* ===== 8. Suitable Environment ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
-              🏢 向いてる環境
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-4 text-foreground">
+              向いてる環境
             </Text>
-            <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+            <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 24 }}>
               {adhdType.environment}
             </Text>
           </View>
 
           {/* ===== Compatibility Section ===== */}
-          <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: `${adhdType.color}40` }}>
-            <Text className="text-xs font-bold mb-3" style={{ color: adhdType.textColor }}>
-              🤝 相性診断
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-5 text-foreground">
+              相性診断
             </Text>
-            <View className="mb-3">
-              <Text className="text-xs font-semibold mb-1" style={{ color: adhdType.textColor }}>
-                ⭐ 最高の相性
+            <View className="mb-5 pb-5 border-b border-gray-100">
+              <Text className="text-xs font-semibold mb-2 text-foreground">
+                最高の相性
               </Text>
-              <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 22 }}>
                 {adhdType.bestCompatibility}
               </Text>
             </View>
-            <View className="mb-3">
-              <Text className="text-xs font-semibold mb-1" style={{ color: adhdType.textColor }}>
-                👍 良好な相性
+            <View className="mb-5 pb-5 border-b border-gray-100">
+              <Text className="text-xs font-semibold mb-2 text-foreground">
+                良好な相性
               </Text>
-              <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 22 }}>
                 {adhdType.goodCompatibility}
               </Text>
             </View>
             <View>
-              <Text className="text-xs font-semibold mb-1" style={{ color: adhdType.textColor }}>
-                ⚡ 相性が難しい
+              <Text className="text-xs font-semibold mb-2 text-foreground">
+                相性が難しい
               </Text>
-              <Text className="text-sm leading-relaxed" style={{ color: adhdType.textColor }}>
+              <Text className="text-sm leading-relaxed text-foreground" style={{ lineHeight: 22 }}>
                 {adhdType.conflictingCompatibility}
               </Text>
             </View>
           </View>
 
           {/* Blur Box with CTA */}
-          <View className="rounded-2xl mb-6 bg-white bg-opacity-50 p-8 items-center justify-center">
-            <Text className="font-bold text-sm mb-3 text-center">
-              ＼ 特典配布中 ／
+          <View className="rounded-2xl bg-gradient-to-r from-blue-50 to-purple-50 p-8 items-center justify-center border border-blue-100">
+            <Text className="font-bold text-base mb-3 text-center text-foreground">
+              特典配布中
             </Text>
-            <Text className="text-xs text-foreground text-center mb-6 px-4">
-              あなたのタイプに合わせた{"\n"}"人生攻略マニュアル"の続きを公開
+            <Text className="text-sm text-foreground text-center mb-6 px-4 leading-relaxed">
+              あなたのタイプに合わせた{"\n"}「人生攻略マニュアル」の続きを公開
             </Text>
             <TouchableOpacity
               onPress={handleGetGuide}
-              className="w-4/5 bg-gradient-to-r from-accent to-purple-400 rounded-full py-3 px-6"
+              className="w-4/5 bg-gradient-to-r from-accent to-purple-400 rounded-full py-3 px-6 shadow-md"
             >
               <Text className="text-white text-center font-bold text-sm">
                 タイプ別攻略ガイドを受け取る
@@ -274,11 +277,11 @@ export default function ResultScreen() {
           </View>
 
           {/* ===== SHARE SECTION ===== */}
-          <View className="border-t border-gray-200 pt-6 mb-6">
-            <Text className="text-lg font-bold text-foreground text-center mb-4">
+          <View className="rounded-2xl bg-white p-8 items-center shadow-sm">
+            <Text className="text-base font-bold text-foreground text-center mb-6">
               結果をシェアする
             </Text>
-            <View className="flex-row gap-4 mb-6 justify-center items-center">
+            <View className="flex-row gap-5 mb-2 justify-center items-center">
               {/* X Button */}
               <TouchableOpacity
                 onPress={handleShareX}
@@ -327,12 +330,12 @@ export default function ResultScreen() {
           </View>
 
           {/* ===== 10. Next Navigation Button ===== */}
-          <View className="border-t border-gray-200 pt-6">
+          <View className="rounded-2xl bg-white p-6 shadow-sm mb-6">
             <TouchableOpacity
               onPress={handleReset}
-              className="bg-gray-200 rounded-full py-3 px-6"
+              className="bg-gray-100 rounded-full py-4 px-6"
             >
-              <Text className="text-foreground text-center font-semibold text-sm">
+              <Text className="text-foreground text-center font-semibold text-base">
                 もう一度診断する
               </Text>
             </TouchableOpacity>
@@ -340,10 +343,12 @@ export default function ResultScreen() {
         </View>
 
         {/* ===== DISCLAIMER ===== */}
-        <View className="bg-white rounded-2xl p-4 border border-border mb-8 mx-4">
-          <Text className="text-xs text-muted text-center leading-relaxed">
-            ※本診断は自己理解のためのコンテンツであり、医療上の診断を行うものではありません。
-          </Text>
+        <View className="px-6 pb-8">
+          <View className="bg-white rounded-2xl p-5 border border-border">
+            <Text className="text-xs text-muted text-center leading-relaxed">
+              ※本診断は自己理解のためのコンテンツであり、医療上の診断を行うものではありません。
+            </Text>
+          </View>
         </View>
       </ScrollView>
     </ScreenContainer>
