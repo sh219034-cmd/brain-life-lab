@@ -28,7 +28,7 @@ export default function HomeScreen() {
         {/* ===== HERO IMAGE SECTION ===== */}
         <View className="w-full bg-gradient-to-b from-blue-100 to-purple-100 px-4 py-6">
           <Image
-            source={{ uri: "https://private-us-east-1.manuscdn.com/user_upload_by_module/session_file/310519663375747824/nkMzsuBdUGlarFWX.png?Expires=1804517995&Signature=aa-BK2UB~wGXt1Nt7C7ASlT5Ld6iXP9vgeNdQ1aKxTLcjhzR5~-hdQ2wjaibekOJVVtOzF3IKZyzyd2vTOX5YygnSBocCMMuyazWIXvlMz5ON656y5RiXULKtnPufmYZ1yOt5~Afbz~J6oVPlx6LXxWlXKhHvANqLqfXQWpAaWL7X2jZMLlF8vLlC7Pz3jPb4ossE4eRCOAhZxtpVyaZ0QJFMpIJN~-aiY18Z4QqrCXP2bSYFPN7uEzYcTRn3Vp~8x0Av1nkqJJK8OfXIQtTIIfYBm-vmgO6V0WbmWOpgoD91SRjZvIm6piN9juR-pMeurfSxzKtj-Buh6SqMD8ESw__&Key-Pair-Id=K2HSFNDJXOU9YS" }}
+            source={{ uri: "https://private-us-east-1.manuscdn.com/user_upload_by_module/session_file/310519663375747824/ALyDPNkAfTJedgHR.png?Expires=1804526341&Signature=cZwXzvkF3czqNcEmwW~Epw2wBmYV-fooeopjESmIwdXQ3CP73oz1xIxEqRN5pjnWqeMJJnzFPUBlFMlEHbM9ivz7QxM~SC2ZE-NQgROF5DX6ROndu~KwXa-vQran5DypkLEjnOuh5qT3y8ijJr1S36L-m4Hl2UsUeIapvzFC6LWwZZ9295BWtl9irwjxyShYA96HzGaLyo9xjCtkDUBslhZkT3841Z29WIwGjNt6~uH3r91BIxOFzD694~~qVteqj5WfyC7EVMIjwRJXWK0Q-mMlVK5ND20NybQK7n7F7PEy5okI56zcOzLV9YBwfu1qBEBdzqMw97y2V3lc-J3m5Q__&Key-Pair-Id=K2HSFNDJXOU9YS" }}
             style={{
               width: "100%",
               height: 200,
@@ -51,7 +51,7 @@ export default function HomeScreen() {
 
           {/* サブコピー */}
           <Text className="text-sm text-muted text-center leading-relaxed mb-8">
-            あなたのADHD脳は弱みじゃない。{"\n"}強みに変える思考タイプが3分でわかる
+            あなたのADHDは悩みじゃない。{"\n"}脳の特性を理解すれば{"\n"}人生の難易度は変わる
           </Text>
 
           {/* メインCTAボタン */}
@@ -60,7 +60,7 @@ export default function HomeScreen() {
             className="w-full bg-gradient-to-r from-accent to-purple-400 rounded-full py-8 px-6 shadow-lg active:opacity-85 mb-4"
           >
             <Text className="text-white text-lg font-bold text-center">
-              無料で診断する
+              3分で診断
             </Text>
           </TouchableOpacity>
 
