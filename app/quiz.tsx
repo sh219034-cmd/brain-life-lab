@@ -2,7 +2,7 @@ import { ScrollView, Text, View, TouchableOpacity, Pressable } from "react-nativ
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useQuiz } from "@/lib/quiz-context";
-import { QUESTIONS } from "@/lib/quiz-data";
+import { QUESTIONS } from "@/lib/quiz-data-v2";
 
 export default function QuizScreen() {
   const router = useRouter();
@@ -25,6 +25,15 @@ export default function QuizScreen() {
 
   const currentQuestion = QUESTIONS[state.currentIndex];
   const progress = ((state.currentIndex + 1) / QUESTIONS.length) * 100;
+
+  // 回答オプション（1-5段階）
+  const options = [
+    { label: "とても当てはまる", value: 5 },
+    { label: "やや当てはまる", value: 4 },
+    { label: "どちらでもない", value: 3 },
+    { label: "あまり当てはまらない", value: 2 },
+    { label: "全く当てはまらない", value: 1 },
+  ];
 
   const handleSelectOption = (value: number) => {
     dispatch({ type: "SELECT_OPTION", payload: value });
@@ -52,17 +61,12 @@ export default function QuizScreen() {
 
         {/* Question Text */}
         <Text className="text-xl font-bold text-foreground mb-8 leading-relaxed min-h-20">
-          {currentQuestion.q}
+          {currentQuestion.text}
         </Text>
 
         {/* Options */}
         <View className="gap-3 mb-8">
-                {[
-            { label: "非常にあてはまる", value: 3 },
-            { label: "まあまああてはまる", value: 2 },
-            { label: "あまりあてはまらない", value: 1 },
-            { label: "全くあてはまらない", value: 0 },
-          ].map((option) => {
+                {options.map((option) => {
             const isSelected = state.answers[state.currentIndex] === option.value;
             return (
               <Pressable

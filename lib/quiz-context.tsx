@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer, ReactNode } from "react";
-import { calculateScores, generateResult, QuizResult } from "./quiz-data";
+import { calculateScores, generateResult, QuizResult, mapTraitsToTypeId } from "./quiz-data-v2";
 
 export interface QuizState {
   currentIndex: number;
@@ -24,7 +24,7 @@ const QuizContext = createContext<QuizContextType | undefined>(undefined);
 
 const initialState: QuizState = {
   currentIndex: 0,
-  answers: new Array(24).fill(null),
+  answers: new Array(18).fill(null),
   result: null,
   isQuizStarted: false,
 };
@@ -36,7 +36,7 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
         ...state,
         isQuizStarted: true,
         currentIndex: 0,
-        answers: new Array(24).fill(null),
+        answers: new Array(18).fill(null),
         result: null,
       };
 
@@ -45,9 +45,14 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
       newAnswers[state.currentIndex] = action.payload;
 
       // 最後の質問なら結果画面へ
-      if (state.currentIndex === 23) {
+      if (state.currentIndex === 17) {
         const scores = calculateScores(newAnswers);
-        const result = generateResult(scores);
+        const quizResult = generateResult(scores);
+        const typeId = mapTraitsToTypeId(quizResult);
+        const result = {
+          ...quizResult,
+          typeId,
+        } as any;
         return {
           ...state,
           answers: newAnswers,

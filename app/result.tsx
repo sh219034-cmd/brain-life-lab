@@ -21,7 +21,7 @@ export default function ResultScreen() {
     );
   }
 
-  const adhdType = getADHDTypeById(parseInt(state.result.adhdTypeId, 10));
+  const adhdType = getADHDTypeById((state.result as any).typeId);
 
   if (!adhdType) {
     return (
@@ -144,11 +144,67 @@ export default function ResultScreen() {
               日本人口の約{adhdType.populationPercentage}%がこのタイプです
             </Text>
           </View>
+
+          {/* ===== Secondary Trait (補足傾向) ===== */}
+          {(state.result as any).secondaryTrait && (
+            <View className="rounded-2xl p-4 items-center" style={{ backgroundColor: `${adhdType.color}30` }}>
+              <Text className="text-xs font-semibold mb-2" style={{ color: adhdType.textColor, opacity: 0.8 }}>
+                補足傾向
+              </Text>
+              <Text className="text-sm font-medium text-center" style={{ color: adhdType.textColor }}>
+                {(() => {
+                  const traitLabels: Record<string, string> = {
+                    ideation: "発想拡散型",
+                    deepFocus: "深掘り集中型",
+                    impulse: "衝動行動型",
+                    deadline: "締切覚醒型",
+                    empathy: "共感感受型",
+                    reward: "報酬動機型",
+                  };
+                  return traitLabels[(state.result as any).secondaryTrait] || "";
+                })()}
+              </Text>
+            </View>
+          )}
           </View>
         </View>
 
         {/* ===== DETAIL SECTIONS (White Background) ===== */}
         <View className="px-6 pb-6 gap-5">
+          {/* ===== Score Breakdown ===== */}
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-4 text-foreground">
+              特性スコア
+            </Text>
+            <View className="gap-3">
+              {(() => {
+                const scores = (state.result as any).scores;
+                const traitLabels: Record<string, string> = {
+                  ideation: "発想拡散",
+                  deepFocus: "深掘り集中",
+                  impulse: "衝動行動",
+                  deadline: "締切覚醒",
+                  empathy: "共感感受",
+                  reward: "報酬動機",
+                };
+                return Object.entries(scores).map(([trait, score]: [string, any]) => (
+                  <View key={trait} className="flex-row items-center justify-between">
+                    <Text className="text-sm text-foreground">{traitLabels[trait]}</Text>
+                    <View className="flex-row items-center gap-2">
+                      <View className="flex-1 h-2 bg-gray-200 rounded-full" style={{ width: 80 }}>
+                        <View
+                          className="h-full bg-accent rounded-full"
+                          style={{ width: `${(score / 15) * 100}%` }}
+                        />
+                      </View>
+                      <Text className="text-sm font-semibold text-foreground w-8 text-right">{score}/15</Text>
+                    </View>
+                  </View>
+                ));
+              })()}
+            </View>
+          </View>
+
           {/* ===== 5. Characteristics ===== */}
           <View className="rounded-2xl p-6 bg-white shadow-sm">
             <Text className="text-sm font-bold mb-3 text-foreground">
