@@ -291,16 +291,14 @@ export default function ResultScreen() {
           </View>
 
           {/* ===== Compare Buttons ===== */}
-          <View className="gap-3">
-            <TouchableOpacity
-              onPress={() => router.push("./" as any)}
-              className="w-full bg-gradient-to-r from-blue-400 to-blue-500 rounded-full py-4 px-6 shadow-md"
-            >
-              <Text className="text-white text-center font-bold text-base">
-                友達にも診断してもらう
-              </Text>
-            </TouchableOpacity>
-          </View>
+          <TouchableOpacity
+            onPress={() => router.push("./" as any)}
+            className="w-full bg-gray-100 rounded-full py-4 px-6"
+          >
+            <Text className="text-foreground text-center font-bold text-base">
+              友達にも診断してもらう
+            </Text>
+          </TouchableOpacity>
 
           {/* Blur Box with CTA */}
           <View className="rounded-2xl bg-gradient-to-r from-blue-50 to-purple-50 p-8 items-center justify-center border border-blue-100">
@@ -344,11 +342,11 @@ export default function ResultScreen() {
           {/* ===== 10. Next Navigation Button ===== */}
           <View className="rounded-2xl bg-white p-6 shadow-sm mb-6">
             <TouchableOpacity
-              onPress={handleReset}
+              onPress={() => router.push("./" as any)}
               className="bg-gray-100 rounded-full py-4 px-6"
             >
               <Text className="text-foreground text-center font-semibold text-base">
-                もう一度診断する
+                脳タイプ一覧を見る
               </Text>
             </TouchableOpacity>
           </View>
