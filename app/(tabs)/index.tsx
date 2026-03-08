@@ -28,7 +28,7 @@ export default function HomeScreen() {
         {/* ===== HERO IMAGE SECTION ===== */}
         <View className="w-full bg-gradient-to-b from-blue-100 to-purple-100 px-4 py-6">
           <Image
-            source={require("@/assets/hero-image.png")}
+            source={{ uri: "https://private-us-east-1.manuscdn.com/user_upload_by_module/session_file/310519663375747824/nkMzsuBdUGlarFWX.png?Expires=1804517995&Signature=aa-BK2UB~wGXt1Nt7C7ASlT5Ld6iXP9vgeNdQ1aKxTLcjhzR5~-hdQ2wjaibekOJVVtOzF3IKZyzyd2vTOX5YygnSBocCMMuyazWIXvlMz5ON656y5RiXULKtnPufmYZ1yOt5~Afbz~J6oVPlx6LXxWlXKhHvANqLqfXQWpAaWL7X2jZMLlF8vLlC7Pz3jPb4ossE4eRCOAhZxtpVyaZ0QJFMpIJN~-aiY18Z4QqrCXP2bSYFPN7uEzYcTRn3Vp~8x0Av1nkqJJK8OfXIQtTIIfYBm-vmgO6V0WbmWOpgoD91SRjZvIm6piN9juR-pMeurfSxzKtj-Buh6SqMD8ESw__&Key-Pair-Id=K2HSFNDJXOU9YS" }}
             style={{
               width: "100%",
               height: 200,
