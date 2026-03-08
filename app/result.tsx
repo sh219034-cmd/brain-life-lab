@@ -300,25 +300,6 @@ export default function ResultScreen() {
                 友達にも診断してもらう
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {
-                try {
-                  const message = `私は「${adhdType.name}」でした!\n\nあなたのADHD脳タイプを診断してみて👇\n\nhttps://brain-life-lab.com\n\n#ADHD脳タイプ #脳と人生の研究所 #ADHD診断`;
-                  Share.share({
-                    message,
-                    url: "https://brain-life-lab.com",
-                    title: "脳と人生の研究所 診断結果",
-                  });
-                } catch (error) {
-                  console.error("Share error:", error);
-                }
-              }}
-              className="w-full bg-gray-100 rounded-full py-4 px-6"
-            >
-              <Text className="text-foreground text-center font-bold text-base">
-                この結果をシェアする
-              </Text>
-            </TouchableOpacity>
           </View>
 
           {/* Blur Box with CTA */}
@@ -339,58 +320,26 @@ export default function ResultScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* ===== SHARE SECTION ===== */}
-          <View className="rounded-2xl bg-white p-8 items-center shadow-sm">
-            <Text className="text-base font-bold text-foreground text-center mb-6">
-              結果をシェアする
+          {/* ===== SHARE BUTTON (Moved from Compare Section) ===== */}
+          <TouchableOpacity
+            onPress={() => {
+              try {
+                const message = `私は「${adhdType.name}」でした!\n\nあなたのADHD脳タイプを診断してみて👇\n\nhttps://brain-life-lab.com\n\n#ADHD脳タイプ #脳と人生の研究所 #ADHD診断`;
+                Share.share({
+                  message,
+                  url: "https://brain-life-lab.com",
+                  title: "脳と人生の研究所 診断結果",
+                });
+              } catch (error) {
+                console.error("Share error:", error);
+              }
+            }}
+            className="w-full bg-gray-100 rounded-full py-4 px-6"
+          >
+            <Text className="text-foreground text-center font-bold text-base">
+              この結果をシェアする
             </Text>
-            <View className="flex-row gap-5 mb-2 justify-center items-center">
-              {/* X Button */}
-              <TouchableOpacity
-                onPress={handleShareX}
-                style={{
-                  backgroundColor: '#111111',
-                  borderRadius: 50,
-                  width: 56,
-                  height: 56,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <MaterialIcons name="close" size={28} color="white" />
-              </TouchableOpacity>
-
-              {/* LINE Button */}
-              <TouchableOpacity
-                onPress={handleShareLine}
-                style={{
-                  backgroundColor: '#06C755',
-                  borderRadius: 50,
-                  width: 56,
-                  height: 56,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <MaterialIcons name="chat-bubble" size={28} color="white" />
-              </TouchableOpacity>
-
-              {/* Instagram Button */}
-              <TouchableOpacity
-                onPress={handleShareInstagram}
-                style={{
-                  backgroundColor: '#E1306C',
-                  borderRadius: 50,
-                  width: 56,
-                  height: 56,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <MaterialIcons name="photo-camera" size={28} color="white" />
-              </TouchableOpacity>
-            </View>
-          </View>
+          </TouchableOpacity>
 
           {/* ===== 10. Next Navigation Button ===== */}
           <View className="rounded-2xl bg-white p-6 shadow-sm mb-6">
