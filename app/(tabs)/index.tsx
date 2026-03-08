@@ -45,12 +45,8 @@ export default function HomeScreen() {
             Brain×Life LAB
           </Text>
           {/* タイトル */}
-          <Text className="text-2xl font-bold text-primary text-center leading-tight mb-2">
-            脳と人生の研究所
-          </Text>
-          {/* サブタイトル */}
           <Text className="text-4xl font-semibold text-primary text-center mb-6">
-            脳タイプ診断
+            脳と人生の研究所
           </Text>
 
           {/* サブコピー */}

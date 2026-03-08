@@ -89,21 +89,21 @@ export default function ResultScreen() {
     <ScreenContainer containerClassName="bg-background" className="p-0">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         {/* ===== RESULT SUMMARY CARD (Top Section) ===== */}
-        <View
-          className="rounded-b-3xl p-8 shadow-lg mb-6 mt-0"
-          style={{ backgroundColor: adhdType.color }}
-        >
+        <View className="px-6 pt-6">
+          <View
+            className="rounded-2xl p-6 bg-white shadow-sm mb-6"
+          >
           {/* Badge */}
           <View className="self-center mb-6">
-            <View className="bg-sub-accent rounded-full px-4 py-2">
-              <Text className="text-xs font-bold" style={{ color: adhdType.textColor }}>
+            <View className="bg-blue-100 rounded-full px-4 py-2">
+              <Text className="text-xs font-bold text-blue-700">
                 診断結果
               </Text>
             </View>
           </View>
 
           {/* ===== 1. Character Image ===== */}
-          <View className="self-center mb-6">
+          <View className="self-center mb-6 items-center justify-center">
             <Image
               source={adhdType.imageUrl}
               style={{
@@ -118,30 +118,29 @@ export default function ResultScreen() {
           {/* ===== 2. Brain Type Name & 3. Catchphrase ===== */}
           <View className="items-center mb-8">
             <Text
-              className="text-4xl font-bold text-center mb-3 leading-tight"
-              style={{ color: adhdType.textColor }}
+              className="text-4xl font-bold text-center mb-3 leading-tight text-foreground"
             >
               {adhdType.name}
             </Text>
             <Text
-              className="text-base text-center italic leading-relaxed"
-              style={{ color: adhdType.textColor, opacity: 0.85 }}
+              className="text-base text-center italic leading-relaxed text-muted"
             >
               「{adhdType.catchphrase}」
             </Text>
           </View>
 
           {/* ===== Population Percentage ===== */}
-          <View className="rounded-2xl p-5 items-center" style={{ backgroundColor: `${adhdType.color}50` }}>
-            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
+          <View className="rounded-2xl p-5 items-center bg-gray-50">
+            <Text className="text-xs font-bold mb-2 text-foreground">
               人口割合
             </Text>
-            <Text className="text-3xl font-bold mb-2" style={{ color: adhdType.textColor }}>
+            <Text className="text-3xl font-bold mb-2 text-foreground">
               約{adhdType.populationPercentage}%
             </Text>
-            <Text className="text-xs text-center" style={{ color: adhdType.textColor, opacity: 0.75 }}>
+            <Text className="text-xs text-center text-muted">
               日本人口の約{adhdType.populationPercentage}%がこのタイプです
             </Text>
+          </View>
           </View>
         </View>
 
@@ -261,17 +260,17 @@ export default function ResultScreen() {
           {/* Blur Box with CTA */}
           <View className="rounded-2xl bg-gradient-to-r from-blue-50 to-purple-50 p-8 items-center justify-center border border-blue-100">
             <Text className="font-bold text-base mb-3 text-center text-foreground">
-              特典配布中
+              ここまで読んだあなたへ
             </Text>
             <Text className="text-sm text-foreground text-center mb-6 px-4 leading-relaxed">
-              あなたのタイプに合わせた{"\n"}「人生攻略マニュアル」の続きを公開
+              この脳タイプ診断は{"\n"}あえて親しみやすい形で作成しています。{"\n\n"}タイプ別の完全解説書では{"\n"}ネットに散乱している記事や{"\n"}誤った考察とは次元が違う、{"\n\n"}"脳と人生の研究所"ならではの{"\n"}圧倒的な情報量と解像度。{"\n\n"}これは{"\n"}あなたの脳タイプの理解を深め、{"\n"}改善を攻略するための{"\n\n"}実用的な戦略レポートです。
             </Text>
             <TouchableOpacity
               onPress={handleGetGuide}
               className="w-4/5 bg-gradient-to-r from-accent to-purple-400 rounded-full py-3 px-6 shadow-md"
             >
               <Text className="text-white text-center font-bold text-sm">
-                タイプ別攻略ガイドを受け取る
+                タイプ別完全解説書を受け取る
               </Text>
             </TouchableOpacity>
           </View>
