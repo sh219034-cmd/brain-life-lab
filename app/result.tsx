@@ -91,12 +91,13 @@ export default function ResultScreen() {
         {/* ===== RESULT SUMMARY CARD (Top Section) ===== */}
         <View className="px-6 pt-6">
           <View
-            className="rounded-2xl p-6 bg-white shadow-sm mb-6"
+            className="rounded-2xl p-6 shadow-sm mb-6"
+            style={{ backgroundColor: adhdType.color }}
           >
           {/* Badge */}
           <View className="self-center mb-6">
-            <View className="bg-blue-100 rounded-full px-4 py-2">
-              <Text className="text-xs font-bold text-blue-700">
+            <View className="bg-sub-accent rounded-full px-4 py-2">
+              <Text className="text-xs font-bold" style={{ color: adhdType.textColor }}>
                 診断結果
               </Text>
             </View>
@@ -118,26 +119,28 @@ export default function ResultScreen() {
           {/* ===== 2. Brain Type Name & 3. Catchphrase ===== */}
           <View className="items-center mb-8">
             <Text
-              className="text-4xl font-bold text-center mb-3 leading-tight text-foreground"
+              className="text-4xl font-bold text-center mb-3 leading-tight"
+              style={{ color: adhdType.textColor }}
             >
               {adhdType.name}
             </Text>
             <Text
-              className="text-base text-center italic leading-relaxed text-muted"
+              className="text-base text-center italic leading-relaxed"
+              style={{ color: adhdType.textColor, opacity: 0.85 }}
             >
               「{adhdType.catchphrase}」
             </Text>
           </View>
 
           {/* ===== Population Percentage ===== */}
-          <View className="rounded-2xl p-5 items-center bg-gray-50">
-            <Text className="text-xs font-bold mb-2 text-foreground">
+          <View className="rounded-2xl p-5 items-center" style={{ backgroundColor: `${adhdType.color}50` }}>
+            <Text className="text-xs font-bold mb-2" style={{ color: adhdType.textColor }}>
               人口割合
             </Text>
-            <Text className="text-3xl font-bold mb-2 text-foreground">
+            <Text className="text-3xl font-bold mb-2" style={{ color: adhdType.textColor }}>
               約{adhdType.populationPercentage}%
             </Text>
-            <Text className="text-xs text-center text-muted">
+            <Text className="text-xs text-center" style={{ color: adhdType.textColor, opacity: 0.75 }}>
               日本人口の約{adhdType.populationPercentage}%がこのタイプです
             </Text>
           </View>
@@ -255,6 +258,67 @@ export default function ResultScreen() {
                 {adhdType.conflictingCompatibility}
               </Text>
             </View>
+          </View>
+
+          {/* ===== Compare with Friends Section ===== */}
+          <View className="rounded-2xl p-6 bg-white shadow-sm">
+            <Text className="text-sm font-bold mb-4 text-foreground">
+              友達はどの脳?
+            </Text>
+            <Text className="text-xs text-muted mb-4 leading-relaxed">
+              「こんな人はこのタイプかも」
+            </Text>
+            <View className="gap-3">
+              <View className="flex-row items-start">
+                <Text className="text-sm text-foreground mr-3">・</Text>
+                <Text className="text-sm text-foreground flex-1">
+                  いつも締切直前に本気を出す人
+                </Text>
+              </View>
+              <View className="flex-row items-start">
+                <Text className="text-sm text-foreground mr-3">・</Text>
+                <Text className="text-sm text-foreground flex-1">
+                  話がよく飛ぶけど発想がすごい人
+                </Text>
+              </View>
+              <View className="flex-row items-start">
+                <Text className="text-sm text-foreground mr-3">・</Text>
+                <Text className="text-sm text-foreground flex-1">
+                  優しいけれど人に疲れやすい人
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* ===== Compare Buttons ===== */}
+          <View className="gap-3">
+            <TouchableOpacity
+              onPress={() => router.push("./" as any)}
+              className="w-full bg-gradient-to-r from-blue-400 to-blue-500 rounded-full py-4 px-6 shadow-md"
+            >
+              <Text className="text-white text-center font-bold text-base">
+                友達にも診断してもらう
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                try {
+                  const message = `私は「${adhdType.name}」でした!\n\nあなたのADHD脳タイプを診断してみて👇\n\nhttps://brain-life-lab.com\n\n#ADHD脳タイプ #脳と人生の研究所 #ADHD診断`;
+                  Share.share({
+                    message,
+                    url: "https://brain-life-lab.com",
+                    title: "脳と人生の研究所 診断結果",
+                  });
+                } catch (error) {
+                  console.error("Share error:", error);
+                }
+              }}
+              className="w-full bg-gray-100 rounded-full py-4 px-6"
+            >
+              <Text className="text-foreground text-center font-bold text-base">
+                この結果をシェアする
+              </Text>
+            </TouchableOpacity>
           </View>
 
           {/* Blur Box with CTA */}
