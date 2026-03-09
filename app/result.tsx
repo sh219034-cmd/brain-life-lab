@@ -147,17 +147,19 @@ export default function ResultScreen() {
   const suitableJobs = adhdType.environment.split(" / ").filter(j => j.trim());
 
   // 特性スコアを計算
-  const scores = (state.result as any).scores || {};
+  const scores = (state.result as any)?.scores || {} as any;
+  
+  // 合計スコアを計算
   const totalScore = (Object.values(scores) as number[]).reduce((a: number, b: number) => a + b, 0) || 1;
   
   // 各特性の％を計算
   const traitPercentages = {
-    ideation: Math.round(((scores.ideation || 0) / totalScore) * 100),
-    deepFocus: Math.round(((scores.deepFocus || 0) / totalScore) * 100),
-    impulse: Math.round(((scores.impulse || 0) / totalScore) * 100),
-    deadline: Math.round(((scores.deadline || 0) / totalScore) * 100),
-    empathy: Math.round(((scores.empathy || 0) / totalScore) * 100),
-    reward: Math.round(((scores.reward || 0) / totalScore) * 100),
+    ideation: totalScore > 0 ? Math.round(((scores.ideation || 0) / totalScore) * 100) : 0,
+    deepFocus: totalScore > 0 ? Math.round(((scores.deepFocus || 0) / totalScore) * 100) : 0,
+    impulse: totalScore > 0 ? Math.round(((scores.impulse || 0) / totalScore) * 100) : 0,
+    deadline: totalScore > 0 ? Math.round(((scores.deadline || 0) / totalScore) * 100) : 0,
+    empathy: totalScore > 0 ? Math.round(((scores.empathy || 0) / totalScore) * 100) : 0,
+    reward: totalScore > 0 ? Math.round(((scores.reward || 0) / totalScore) * 100) : 0,
   };
 
   return (
