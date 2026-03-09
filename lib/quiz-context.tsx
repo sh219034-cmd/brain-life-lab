@@ -79,7 +79,12 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
 
     case "SHOW_RESULT": {
       const scores = calculateScores(state.answers);
-      const result = generateResult(scores);
+      const quizResult = generateResult(scores);
+      const typeId = mapTraitsToTypeId(quizResult);
+      const result = {
+        ...quizResult,
+        typeId,
+      } as any;
       return {
         ...state,
         result,
