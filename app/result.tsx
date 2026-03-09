@@ -111,7 +111,7 @@ export default function ResultScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}>
         {/* Result Summary Card */}
         <View
-          className="rounded-b-3xl p-6 gap-4"
+          className="mx-4 mt-5 p-6 gap-4 bg-white rounded-2xl"
           style={{ backgroundColor: adhdType.color }}
         >
           <View className="items-center">
@@ -125,7 +125,7 @@ export default function ResultScreen() {
             <Text className="text-base mt-2" style={{ color: adhdType.textColor }}>
               {adhdType.catchphrase}
             </Text>
-            <View className="flex-row items-center gap-2 mt-3">
+            <View className="flex-row items-center gap-2 mt-3 justify-center">
               <Text className="text-sm" style={{ color: adhdType.textColor }}>
                 人口
               </Text>
@@ -229,50 +229,47 @@ export default function ResultScreen() {
           <Text className="text-sm font-bold text-foreground mb-3">相性診断</Text>
           <View className="gap-3">
             <View>
-              <Text className="text-xs font-bold text-green-600 mb-1">◎ 相性最高</Text>
+              <Text className="text-xs font-bold text-foreground mb-1">◎ 相性最高</Text>
               <Text className="text-sm text-foreground">{adhdType.bestCompatibility}</Text>
             </View>
             <View>
-              <Text className="text-xs font-bold text-blue-600 mb-1">○ 相性良い</Text>
+              <Text className="text-xs font-bold text-foreground mb-1">○ 相性良い</Text>
               <Text className="text-sm text-foreground">{adhdType.goodCompatibility}</Text>
             </View>
             <View>
-              <Text className="text-xs font-bold text-orange-600 mb-1">△ 衝突しやすい</Text>
+              <Text className="text-xs font-bold text-foreground mb-1">△ 衝突しやすい</Text>
               <Text className="text-sm text-foreground">{adhdType.conflictingCompatibility}</Text>
             </View>
           </View>
         </View>
 
         {/* Friend Comparison Section */}
-        <View className="mx-4 mt-5">
-          <Text className="text-sm font-bold text-foreground mb-4">友達はどの脳?</Text>
-          <View className="gap-3">
-            <TouchableOpacity
-              onPress={handleViewTypeList}
-              className="bg-gray-100 px-4 py-3 rounded-lg items-center"
-            >
-              <Text className="text-foreground font-semibold">友達にも診断してもらう</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={handleShare}
-              className="bg-gray-100 px-4 py-3 rounded-lg items-center"
-            >
-              <Text className="text-foreground font-semibold">この結果をシェアする</Text>
-            </TouchableOpacity>
-          </View>
+        <View className="mx-4 mt-5 gap-3">
+          <TouchableOpacity
+            onPress={handleViewTypeList}
+            className="bg-gray-100 px-4 py-3 rounded-lg items-center"
+          >
+            <Text className="text-foreground font-semibold">友達にも診断してもらう</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={handleShare}
+            className="bg-gray-100 px-4 py-3 rounded-lg items-center"
+          >
+            <Text className="text-foreground font-semibold">この結果をシェアする</Text>
+          </TouchableOpacity>
         </View>
 
         {/* Special Offer Section */}
         <View className="mx-4 mt-5 p-6 bg-pink-100 rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-4 text-center">ここまで読んだあなたへ</Text>
-          <Text className="text-xs text-foreground mb-4" style={{ lineHeight: 22 }}>
-            この脳タイプ診断はあえて親しみやすい形で作成しています。
+          <Text className="text-xs text-foreground mb-4 text-center" style={{ lineHeight: 22 }}>
+            この脳タイプ診断は"あえて"{"\n"}親しみやすい形で作成しています。
           </Text>
-          <Text className="text-xs text-foreground mb-4" style={{ lineHeight: 22 }}>
-            タイプ別の完全解説書では、ネットに散乱している記事や誰かが書いた考察とは次元が違う、「脳と人生の研究所」ならではの圧倒的な情報量と解像度を提供します。
+          <Text className="text-xs text-foreground mb-4 text-center" style={{ lineHeight: 22 }}>
+            タイプ別の完全解説書では、{"\n"}ネットに散乱している記事や{"\n"}誰かが書いた考察とは次元が違う
           </Text>
-          <Text className="text-xs text-foreground mb-4" style={{ lineHeight: 22 }}>
-            これはあなたの脳タイプの理解を深め、ADHDを攻略するための実用的な戦略レポートです。
+          <Text className="text-xs text-foreground mb-4 text-center" style={{ lineHeight: 22 }}>
+            「脳と人生の研究所」ならではの{"\n"}圧倒的な情報量と解像度を提供します。
           </Text>
           <TouchableOpacity
             onPress={handleGetGuide}
