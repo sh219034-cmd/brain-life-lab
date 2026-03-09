@@ -93,6 +93,46 @@ export default function ResultScreen() {
 
   // 補足傾向の名前を取得
   const supplementaryTraitName = TRAIT_NAMES[(state.result as any).secondaryTrait] || "";
+  
+  // 隠れ特性の脳タイプ名を取得
+  const getHiddenTypeName = () => {
+    const secondaryTrait = (state.result as any).secondaryTrait;
+    const primaryTrait = (state.result as any).primaryTrait;
+    
+    if (!secondaryTrait) return "";
+    
+    // 主タイプと同じ特性は除外
+    if (secondaryTrait === primaryTrait) return "";
+    
+    // 2番目の特性から脳タイプを決定
+    if (secondaryTrait === "ideation") {
+      return primaryTrait === "deepFocus" ? "自由発想クリエイティブ脳" : "創造の泉脳";
+    }
+    
+    if (secondaryTrait === "deepFocus") {
+      return primaryTrait === "ideation" ? "深掘り没頭脳" : "思考の渦脳";
+    }
+    
+    if (secondaryTrait === "impulse") {
+      return primaryTrait === "reward" ? "刺激追求チャレンジ脳" : "情熱突進アクション脳";
+    }
+    
+    if (secondaryTrait === "deadline") {
+      return primaryTrait === "deepFocus" ? "ロケットスタート脳" : "瞬発力の鬼脳";
+    }
+    
+    if (secondaryTrait === "empathy") {
+      return primaryTrait === "reward" ? "共感センサー脳" : "協力共感サポート脳";
+    }
+    
+    if (secondaryTrait === "reward") {
+      return primaryTrait === "empathy" ? "波乗り脳" : "報酬モチベーション脳";
+    }
+    
+    return "";
+  };
+  
+  const hiddenTypeName = getHiddenTypeName();
 
   // 特徴を配列に変換
   const characteristics = adhdType.description.split(" / ").filter(c => c.trim());
@@ -139,13 +179,13 @@ export default function ResultScreen() {
             <Text className="text-base text-center" style={{ color: adhdType.textColor }}>
               {adhdType.catchphrase}
             </Text>
-            {supplementaryTraitName && (
-              <View className="mt-2 pt-2 border-t w-full" style={{ borderTopColor: adhdType.textColor }}>
-                <Text className="text-xs text-center" style={{ color: adhdType.textColor }}>
+            {hiddenTypeName && (
+              <View className="mt-3 pt-3 border-t w-full" style={{ borderTopColor: adhdType.textColor }}>
+                <Text className="text-xs text-center mt-2" style={{ color: adhdType.textColor }}>
                   隠れ特性
                 </Text>
-                <Text className="text-sm font-semibold text-center mt-1" style={{ color: adhdType.textColor }}>
-                  {supplementaryTraitName}
+                <Text className="text-sm font-semibold text-center mt-2" style={{ color: adhdType.textColor }}>
+                  {hiddenTypeName}
                 </Text>
               </View>
             )}
