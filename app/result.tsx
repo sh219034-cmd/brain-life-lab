@@ -123,34 +123,29 @@ export default function ResultScreen() {
   return (
     <ScreenContainer className="p-0">
       <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}>
-        {/* Result Summary - Full Screen First View */}
-        <View
-          className="w-full py-12 px-6 gap-6 items-center justify-center"
-          style={{ backgroundColor: adhdType.color, minHeight: 500 }}
-        >
-          <View className="items-center gap-4">
+        {/* Result Summary Card */}
+        <View className="mx-4 mt-5 p-6 rounded-2xl" style={{ backgroundColor: adhdType.color }}>
+          <View className="items-center gap-3">
+            <Text className="text-xs" style={{ color: adhdType.textColor }}>
+              診断結果
+            </Text>
             <Image
               source={typeof adhdType.imageUrl === 'string' ? { uri: adhdType.imageUrl } : adhdType.imageUrl}
-              className="w-32 h-32 rounded-full"
+              className="w-24 h-24 rounded-full"
             />
-            <Text className="text-4xl font-bold text-center" style={{ color: adhdType.textColor }}>
+            <Text className="text-2xl font-bold text-center" style={{ color: adhdType.textColor }}>
               {adhdType.name}
             </Text>
-            <Text className="text-lg text-center" style={{ color: adhdType.textColor }}>
+            <Text className="text-base text-center" style={{ color: adhdType.textColor }}>
               {adhdType.catchphrase}
             </Text>
-            <View className="flex-row items-center gap-2">
-              <Text className="text-base" style={{ color: adhdType.textColor }}>
-                人口
-              </Text>
-              <Text className="text-xl font-bold" style={{ color: adhdType.textColor }}>
-                約{adhdType.populationPercentage}%
-              </Text>
-            </View>
             {supplementaryTraitName && (
-              <View className="mt-4 pt-4 border-t" style={{ borderTopColor: adhdType.textColor }}>
-                <Text className="text-sm" style={{ color: adhdType.textColor }}>
-                  補足傾向: {supplementaryTraitName}
+              <View className="mt-2 pt-2 border-t w-full" style={{ borderTopColor: adhdType.textColor }}>
+                <Text className="text-xs text-center" style={{ color: adhdType.textColor }}>
+                  隠れ特性
+                </Text>
+                <Text className="text-sm font-semibold text-center mt-1" style={{ color: adhdType.textColor }}>
+                  {supplementaryTraitName}
                 </Text>
               </View>
             )}
@@ -167,7 +162,7 @@ export default function ResultScreen() {
                 <Text className="text-xs font-bold text-foreground">{traitPercentages.ideation}%</Text>
               </View>
               <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <View className="h-full bg-blue-400" style={{ width: `${traitPercentages.ideation}%` }} />
+                <View className="h-full bg-blue-500" style={{ width: `${traitPercentages.ideation}%` }} />
               </View>
             </View>
             <View>
@@ -176,7 +171,7 @@ export default function ResultScreen() {
                 <Text className="text-xs font-bold text-foreground">{traitPercentages.deepFocus}%</Text>
               </View>
               <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <View className="h-full bg-purple-400" style={{ width: `${traitPercentages.deepFocus}%` }} />
+                <View className="h-full bg-blue-500" style={{ width: `${traitPercentages.deepFocus}%` }} />
               </View>
             </View>
             <View>
@@ -185,7 +180,7 @@ export default function ResultScreen() {
                 <Text className="text-xs font-bold text-foreground">{traitPercentages.impulse}%</Text>
               </View>
               <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <View className="h-full bg-pink-400" style={{ width: `${traitPercentages.impulse}%` }} />
+                <View className="h-full bg-blue-500" style={{ width: `${traitPercentages.impulse}%` }} />
               </View>
             </View>
             <View>
@@ -194,7 +189,7 @@ export default function ResultScreen() {
                 <Text className="text-xs font-bold text-foreground">{traitPercentages.deadline}%</Text>
               </View>
               <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <View className="h-full bg-yellow-400" style={{ width: `${traitPercentages.deadline}%` }} />
+                <View className="h-full bg-blue-500" style={{ width: `${traitPercentages.deadline}%` }} />
               </View>
             </View>
             <View>
@@ -203,7 +198,7 @@ export default function ResultScreen() {
                 <Text className="text-xs font-bold text-foreground">{traitPercentages.empathy}%</Text>
               </View>
               <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <View className="h-full bg-green-400" style={{ width: `${traitPercentages.empathy}%` }} />
+                <View className="h-full bg-blue-500" style={{ width: `${traitPercentages.empathy}%` }} />
               </View>
             </View>
             <View>
@@ -212,7 +207,7 @@ export default function ResultScreen() {
                 <Text className="text-xs font-bold text-foreground">{traitPercentages.reward}%</Text>
               </View>
               <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <View className="h-full bg-orange-400" style={{ width: `${traitPercentages.reward}%` }} />
+                <View className="h-full bg-blue-500" style={{ width: `${traitPercentages.reward}%` }} />
               </View>
             </View>
           </View>
