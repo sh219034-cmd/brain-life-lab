@@ -138,14 +138,14 @@ export default function ResultScreen() {
 
         {/* Supplementary Trait Section */}
         {supplementaryTraitName && (
-          <View className="mx-4 mt-5 p-4 bg-white rounded-2xl shadow-sm border border-gray-200">
+          <View className="mx-4 mt-5 p-4 bg-white rounded-2xl border border-gray-200">
             <Text className="text-sm font-bold text-foreground mb-2">補足傾向</Text>
             <Text className="text-sm text-foreground">{supplementaryTraitName}</Text>
           </View>
         )}
 
         {/* Characteristics Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">特徴</Text>
           <View className="gap-2">
             {characteristics.map((char, index) => (
@@ -157,7 +157,7 @@ export default function ResultScreen() {
         </View>
 
         {/* WMSM Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">脳の構造</Text>
           <Text className="text-sm text-foreground leading-relaxed mb-3">
             {adhdType.workingMemoryModel}
@@ -165,7 +165,7 @@ export default function ResultScreen() {
         </View>
 
         {/* MBM Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">行動パターン</Text>
           <Text className="text-sm text-foreground leading-relaxed">
             {adhdType.behaviorMappingModel}
@@ -173,7 +173,7 @@ export default function ResultScreen() {
         </View>
 
         {/* Strengths Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">強み</Text>
           <View className="gap-2">
             {strengths.map((strength, index) => (
@@ -185,7 +185,7 @@ export default function ResultScreen() {
         </View>
 
         {/* Weaknesses Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">弱み</Text>
           <View className="gap-2">
             {weaknesses.map((weakness, index) => (
@@ -197,7 +197,7 @@ export default function ResultScreen() {
         </View>
 
         {/* PPM Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">情報処理プロセス</Text>
           <Text className="text-sm text-foreground leading-relaxed mb-3">
             {adhdType.processPassModel}
@@ -205,7 +205,7 @@ export default function ResultScreen() {
         </View>
 
         {/* Social Gap Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">社会とのズレ</Text>
           <Text className="text-sm text-foreground leading-relaxed">
             {adhdType.socialGapExplanation}
@@ -213,7 +213,7 @@ export default function ResultScreen() {
         </View>
 
         {/* Suitable Environment Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">向いている環境</Text>
           <View className="gap-2">
             {suitableJobs.map((job, index) => (
@@ -225,7 +225,7 @@ export default function ResultScreen() {
         </View>
 
         {/* Compatibility Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">相性診断</Text>
           <View className="gap-3">
             <View>
@@ -244,7 +244,7 @@ export default function ResultScreen() {
         </View>
 
         {/* Friend Comparison Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5">
           <Text className="text-sm font-bold text-foreground mb-4">友達はどの脳?</Text>
           <View className="gap-3">
             <TouchableOpacity
@@ -263,13 +263,15 @@ export default function ResultScreen() {
         </View>
 
         {/* Special Offer Section */}
-        <View className="mx-4 mt-5 p-6 bg-pink-100 rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-pink-100 rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-4 text-center">ここまで読んだあなたへ</Text>
-          <Text className="text-xs text-foreground text-center mb-4" style={{ lineHeight: 20 }}>
+          <Text className="text-xs text-foreground mb-4" style={{ lineHeight: 22 }}>
             この脳タイプ診断はあえて親しみやすい形で作成しています。
-            
-            タイプ別の完全解説書ではネットに散乱している記事や誰かが書いた考察とは次元が違う、「脳と人生の研究所」ならではの圧倒的な情報量と解像度。
-            
+          </Text>
+          <Text className="text-xs text-foreground mb-4" style={{ lineHeight: 22 }}>
+            タイプ別の完全解説書では、ネットに散乱している記事や誰かが書いた考察とは次元が違う、「脳と人生の研究所」ならではの圧倒的な情報量と解像度を提供します。
+          </Text>
+          <Text className="text-xs text-foreground mb-4" style={{ lineHeight: 22 }}>
             これはあなたの脳タイプの理解を深め、ADHDを攻略するための実用的な戦略レポートです。
           </Text>
           <TouchableOpacity
@@ -281,7 +283,7 @@ export default function ResultScreen() {
         </View>
 
         {/* Retake Diagnosis Section */}
-        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl shadow-sm">
+        <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <TouchableOpacity
             onPress={handleRetakeDiagnosis}
             className="px-4 py-3 rounded-lg items-center"
