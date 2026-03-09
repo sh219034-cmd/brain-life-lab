@@ -370,23 +370,44 @@ export default function ResultScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Special Offer Section */}
-        <View className="mx-4 mt-5 p-6 bg-pink-100 rounded-2xl">
-          <Text className="text-sm font-bold text-foreground mb-4 text-center">ここまで読んだあなたへ</Text>
-          <Text className="text-xs text-foreground mb-4 text-center" style={{ lineHeight: 22 }}>
+        {/* Special Offer Section - Premium CTA */}
+        <View className="mx-4 mt-8 p-8 rounded-2xl" style={{ backgroundColor: '#151515' }}>
+          {/* Title */}
+          <Text className="text-lg font-bold text-center mb-4" style={{ color: '#D4AF37' }}>
+            診断結果の「本当の意味」
+          </Text>
+          
+          {/* Crown Decoration */}
+          <View className="items-center mb-6">
+            <View className="flex-row items-center gap-3">
+              <Text style={{ color: '#D4AF37', fontSize: 12 }}>─────────</Text>
+              <View style={{ width: 24, height: 24, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ fontSize: 20, color: '#D4AF37' }}>👑</Text>
+              </View>
+              <Text style={{ color: '#D4AF37', fontSize: 12 }}>─────────</Text>
+            </View>
+          </View>
+          
+          {/* Body Text */}
+          <Text className="text-xs text-center mb-6" style={{ color: '#E5E5E5', lineHeight: 22 }}>
             この脳タイプ診断は"あえて"{"\n"}親しみやすい形で作成しています。
           </Text>
-          <Text className="text-xs text-foreground mb-4 text-center" style={{ lineHeight: 22 }}>
+          <Text className="text-xs text-center mb-6" style={{ color: '#E5E5E5', lineHeight: 22 }}>
             タイプ別の完全解説書では、{"\n"}ネットに散乱している記事や{"\n"}誰かが書いた考察とは次元が違う
           </Text>
-          <Text className="text-xs text-foreground mb-4 text-center" style={{ lineHeight: 22 }}>
+          <Text className="text-xs text-center mb-6" style={{ color: '#E5E5E5', lineHeight: 22 }}>
             「脳と人生の研究所」ならではの{"\n"}圧倒的な情報量と解像度を提供します。
           </Text>
+          
+          {/* CTA Button */}
           <TouchableOpacity
             onPress={handleGetGuide}
-            className="bg-blue-500 px-4 py-3 rounded-lg items-center"
+            className="px-6 py-3 rounded-lg items-center"
+            style={{ backgroundColor: '#D4AF37' }}
           >
-            <Text className="text-white font-semibold">タイプ別完全解説書を受け取る</Text>
+            <Text className="font-semibold" style={{ color: '#000000' }}>
+              タイプ別完全解説書を受け取る
+            </Text>
           </TouchableOpacity>
         </View>
 
