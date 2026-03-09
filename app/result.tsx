@@ -106,45 +106,119 @@ export default function ResultScreen() {
   // 向いている環境を配列に変換
   const suitableJobs = adhdType.environment.split(" / ").filter(j => j.trim());
 
+  // 特性スコアを計算
+  const scores = (state.result as any).scores || {};
+  const totalScore = (Object.values(scores) as number[]).reduce((a: number, b: number) => a + b, 0) || 1;
+  
+  // 各特性の％を計算
+  const traitPercentages = {
+    ideation: Math.round(((scores.ideation || 0) / totalScore) * 100),
+    deepFocus: Math.round(((scores.deepFocus || 0) / totalScore) * 100),
+    impulse: Math.round(((scores.impulse || 0) / totalScore) * 100),
+    deadline: Math.round(((scores.deadline || 0) / totalScore) * 100),
+    empathy: Math.round(((scores.empathy || 0) / totalScore) * 100),
+    reward: Math.round(((scores.reward || 0) / totalScore) * 100),
+  };
+
   return (
     <ScreenContainer className="p-0">
       <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}>
-        {/* Result Summary Card */}
+        {/* Result Summary - Full Screen First View */}
         <View
-          className="mx-4 mt-5 p-6 gap-4 bg-white rounded-2xl"
-          style={{ backgroundColor: adhdType.color }}
+          className="w-full py-12 px-6 gap-6 items-center justify-center"
+          style={{ backgroundColor: adhdType.color, minHeight: 500 }}
         >
-          <View className="items-center">
+          <View className="items-center gap-4">
             <Image
               source={typeof adhdType.imageUrl === 'string' ? { uri: adhdType.imageUrl } : adhdType.imageUrl}
-              className="w-24 h-24 rounded-full mb-4"
+              className="w-32 h-32 rounded-full"
             />
-            <Text className="text-3xl font-bold" style={{ color: adhdType.textColor }}>
+            <Text className="text-4xl font-bold text-center" style={{ color: adhdType.textColor }}>
               {adhdType.name}
             </Text>
-            <Text className="text-base mt-2" style={{ color: adhdType.textColor }}>
+            <Text className="text-lg text-center" style={{ color: adhdType.textColor }}>
               {adhdType.catchphrase}
             </Text>
-            <View className="flex-row items-center gap-2 mt-3 justify-center">
-              <Text className="text-sm" style={{ color: adhdType.textColor }}>
+            <View className="flex-row items-center gap-2">
+              <Text className="text-base" style={{ color: adhdType.textColor }}>
                 人口
               </Text>
-              <Text className="text-lg font-bold" style={{ color: adhdType.textColor }}>
+              <Text className="text-xl font-bold" style={{ color: adhdType.textColor }}>
                 約{adhdType.populationPercentage}%
               </Text>
+            </View>
+            {supplementaryTraitName && (
+              <View className="mt-4 pt-4 border-t" style={{ borderTopColor: adhdType.textColor }}>
+                <Text className="text-sm" style={{ color: adhdType.textColor }}>
+                  補足傾向: {supplementaryTraitName}
+                </Text>
+              </View>
+            )}
+          </View>
+        </View>
+
+        {/* Trait Balance Section */}
+        <View className="mx-4 mt-8 p-6 bg-white rounded-2xl">
+          <Text className="text-sm font-bold text-foreground mb-4">脳の特性バランス</Text>
+          <View className="gap-3">
+            <View>
+              <View className="flex-row justify-between mb-1">
+                <Text className="text-xs text-foreground">発想拡散</Text>
+                <Text className="text-xs font-bold text-foreground">{traitPercentages.ideation}%</Text>
+              </View>
+              <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                <View className="h-full bg-blue-400" style={{ width: `${traitPercentages.ideation}%` }} />
+              </View>
+            </View>
+            <View>
+              <View className="flex-row justify-between mb-1">
+                <Text className="text-xs text-foreground">深掘り集中</Text>
+                <Text className="text-xs font-bold text-foreground">{traitPercentages.deepFocus}%</Text>
+              </View>
+              <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                <View className="h-full bg-purple-400" style={{ width: `${traitPercentages.deepFocus}%` }} />
+              </View>
+            </View>
+            <View>
+              <View className="flex-row justify-between mb-1">
+                <Text className="text-xs text-foreground">衝動行動</Text>
+                <Text className="text-xs font-bold text-foreground">{traitPercentages.impulse}%</Text>
+              </View>
+              <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                <View className="h-full bg-pink-400" style={{ width: `${traitPercentages.impulse}%` }} />
+              </View>
+            </View>
+            <View>
+              <View className="flex-row justify-between mb-1">
+                <Text className="text-xs text-foreground">締切覚醒</Text>
+                <Text className="text-xs font-bold text-foreground">{traitPercentages.deadline}%</Text>
+              </View>
+              <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                <View className="h-full bg-yellow-400" style={{ width: `${traitPercentages.deadline}%` }} />
+              </View>
+            </View>
+            <View>
+              <View className="flex-row justify-between mb-1">
+                <Text className="text-xs text-foreground">共感感受</Text>
+                <Text className="text-xs font-bold text-foreground">{traitPercentages.empathy}%</Text>
+              </View>
+              <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                <View className="h-full bg-green-400" style={{ width: `${traitPercentages.empathy}%` }} />
+              </View>
+            </View>
+            <View>
+              <View className="flex-row justify-between mb-1">
+                <Text className="text-xs text-foreground">報酬動機</Text>
+                <Text className="text-xs font-bold text-foreground">{traitPercentages.reward}%</Text>
+              </View>
+              <View className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                <View className="h-full bg-orange-400" style={{ width: `${traitPercentages.reward}%` }} />
+              </View>
             </View>
           </View>
         </View>
 
-        {/* Supplementary Trait Section */}
-        {supplementaryTraitName && (
-          <View className="mx-4 mt-5 p-4 bg-white rounded-2xl border border-gray-200">
-            <Text className="text-sm font-bold text-foreground mb-2">補足傾向</Text>
-            <Text className="text-sm text-foreground">{supplementaryTraitName}</Text>
-          </View>
-        )}
-
-        {/* Characteristics Section */}
+        {/* Characteristics Section - Details Start */}
         <View className="mx-4 mt-5 p-6 bg-white rounded-2xl">
           <Text className="text-sm font-bold text-foreground mb-3">特徴</Text>
           <View className="gap-2">
